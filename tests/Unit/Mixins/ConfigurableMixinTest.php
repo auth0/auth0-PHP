@@ -279,3 +279,15 @@ test('filterString() behaves as expected', function(): void {
             ->not()->toEqual($test);
     }
 });
+
+test('filterString() drops invalid UTF-8 bytes', function(): void {
+    $response = ObjectMutator::callMethod(
+        class: $this->configuration,
+        method: 'filterString',
+        args: [
+            'string' => "ok\xC3"
+        ]
+    );
+
+    expect($response)->toBe('ok');
+});
