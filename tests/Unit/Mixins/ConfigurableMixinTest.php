@@ -279,3 +279,38 @@ test('filterString() behaves as expected', function(): void {
             ->not()->toEqual($test);
     }
 });
+
+test('filterString() keeps allowed characters and strips the rest', function(): void {
+    $cases = [
+        'https://test-domain.auth0.com/path?x=1' => 'https://test-domain.auth0.com/path?x=1',
+        'Zażółć gęślą jaźń 123' => 'Zażółć gęślą jaźń 123',
+        'a-b_c' => 'a-b_c',
+        '<b>abc</b>!@#$%' => 'abc',
+        "a\tb\nc" => 'abc',
+        '  padded  ' => 'padded',
+    ];
+
+    foreach ($cases as $input => $expected) {
+        $response = ObjectMutator::callMethod(
+            class: $this->configuration,
+            method: 'filterString',
+            args: [
+                'string' => (string) $input
+            ]
+        );
+
+        expect($response)->toBe($expected);
+    }
+});
+
+test('filterString() drops invalid UTF-8 bytes', function(): void {
+    $response = ObjectMutator::callMethod(
+        class: $this->configuration,
+        method: 'filterString',
+        args: [
+            'string' => "ok\xC3"
+        ]
+    );
+
+    expect($response)->toBe('ok');
+});

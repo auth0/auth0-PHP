@@ -202,13 +202,11 @@ trait ConfigurableMixin
      */
     private function filterString(string $string): string
     {
-        mb_regex_encoding('UTF-8');
-
         $processed = trim($string);
         $processed = trim(htmlspecialchars_decode($processed, ENT_QUOTES | ENT_SUBSTITUTE));
         $processed = trim(strip_tags($processed));
         $processed = trim(htmlspecialchars($processed, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false));
-        $processed = mb_ereg_replace('[^\p{Ll}\p{Lu}\p{Nd}\p{Pd}\p{Pc}\p{Zs}\:\/\.\?\=]', '', $processed);
+        $processed = preg_replace('~[^\p{Ll}\p{Lu}\p{Nd}\p{Pd}\p{Pc}\p{Zs}:/.?=]~u', '', $processed);
 
         return (is_string($processed) && '' !== $processed) ? $processed : '';
     }
