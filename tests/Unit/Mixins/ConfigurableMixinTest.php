@@ -288,6 +288,7 @@ test('filterString() keeps allowed characters and strips the rest', function(): 
         '<b>abc</b>!@#$%' => 'abc',
         "a\tb\nc" => 'abc',
         '  padded  ' => 'padded',
+        "e\u{0301}" => 'e',
     ];
 
     foreach ($cases as $input => $expected) {
@@ -303,7 +304,8 @@ test('filterString() keeps allowed characters and strips the rest', function(): 
     }
 });
 
-test('filterString() drops invalid UTF-8 bytes', function(): void {
+test('filterString() strips the U+FFFD substituted for invalid UTF-8', function(): void {
+    // htmlspecialchars() with ENT_SUBSTITUTE replaces the bad byte with U+FFFD before the regex runs.
     $response = ObjectMutator::callMethod(
         class: $this->configuration,
         method: 'filterString',
