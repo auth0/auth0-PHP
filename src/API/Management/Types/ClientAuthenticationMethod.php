@@ -29,10 +29,17 @@ class ClientAuthenticationMethod extends JsonSerializableType
     private ?ClientAuthenticationMethodSelfSignedTlsClientAuth $selfSignedTlsClientAuth;
 
     /**
+     * @var ?ClientAuthenticationMethodWorkloadFederation $workloadFederation
+     */
+    #[JsonProperty('workload_federation')]
+    private ?ClientAuthenticationMethodWorkloadFederation $workloadFederation;
+
+    /**
      * @param array{
      *   privateKeyJwt?: ?ClientAuthenticationMethodPrivateKeyJwt,
      *   tlsClientAuth?: ?ClientAuthenticationMethodTlsClientAuth,
      *   selfSignedTlsClientAuth?: ?ClientAuthenticationMethodSelfSignedTlsClientAuth,
+     *   workloadFederation?: ?ClientAuthenticationMethodWorkloadFederation,
      * } $values
      */
     public function __construct(
@@ -41,6 +48,7 @@ class ClientAuthenticationMethod extends JsonSerializableType
         $this->privateKeyJwt = $values['privateKeyJwt'] ?? null;
         $this->tlsClientAuth = $values['tlsClientAuth'] ?? null;
         $this->selfSignedTlsClientAuth = $values['selfSignedTlsClientAuth'] ?? null;
+        $this->workloadFederation = $values['workloadFederation'] ?? null;
     }
 
     /**
@@ -94,6 +102,24 @@ class ClientAuthenticationMethod extends JsonSerializableType
     {
         $this->selfSignedTlsClientAuth = $value;
         $this->_setField('selfSignedTlsClientAuth');
+        return $this;
+    }
+
+    /**
+     * @return ?ClientAuthenticationMethodWorkloadFederation
+     */
+    public function getWorkloadFederation(): ?ClientAuthenticationMethodWorkloadFederation
+    {
+        return $this->workloadFederation;
+    }
+
+    /**
+     * @param ?ClientAuthenticationMethodWorkloadFederation $value
+     */
+    public function setWorkloadFederation(?ClientAuthenticationMethodWorkloadFederation $value = null): self
+    {
+        $this->workloadFederation = $value;
+        $this->_setField('workloadFederation');
         return $this;
     }
 

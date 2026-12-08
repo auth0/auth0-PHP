@@ -24,7 +24,9 @@ use Auth0\SDK\API\Management\Hooks\HooksClient;
 use Auth0\SDK\API\Management\Jobs\JobsClient;
 use Auth0\SDK\API\Management\LogStreams\LogStreamsClient;
 use Auth0\SDK\API\Management\Logs\LogsClient;
+use Auth0\SDK\API\Management\MetricStreams\MetricStreamsClient;
 use Auth0\SDK\API\Management\NetworkAcls\NetworkAclsClient;
+use Auth0\SDK\API\Management\OrganizationTemplates\OrganizationTemplatesClient;
 use Auth0\SDK\API\Management\Organizations\OrganizationsClient;
 use Auth0\SDK\API\Management\Portals\PortalsClient;
 use Auth0\SDK\API\Management\Prompts\PromptsClient;
@@ -43,6 +45,7 @@ use Auth0\SDK\API\Management\TokenExchangeProfiles\TokenExchangeProfilesClient;
 use Auth0\SDK\API\Management\UserAttributeProfiles\UserAttributeProfilesClient;
 use Auth0\SDK\API\Management\UserBlocks\UserBlocksClient;
 use Auth0\SDK\API\Management\Users\UsersClient;
+use Auth0\SDK\API\Management\WorkloadIdentityIssuers\WorkloadIdentityIssuersClient;
 use Auth0\SDK\API\Management\Anomaly\AnomalyClient;
 use Auth0\SDK\API\Management\AttackProtection\AttackProtectionClient;
 use Auth0\SDK\API\Management\Emails\EmailsClient;
@@ -75,7 +78,9 @@ use Auth0\SDK\API\Management\Hooks\HooksClientInterface;
 use Auth0\SDK\API\Management\Jobs\JobsClientInterface;
 use Auth0\SDK\API\Management\LogStreams\LogStreamsClientInterface;
 use Auth0\SDK\API\Management\Logs\LogsClientInterface;
+use Auth0\SDK\API\Management\MetricStreams\MetricStreamsClientInterface;
 use Auth0\SDK\API\Management\NetworkAcls\NetworkAclsClientInterface;
+use Auth0\SDK\API\Management\OrganizationTemplates\OrganizationTemplatesClientInterface;
 use Auth0\SDK\API\Management\Organizations\OrganizationsClientInterface;
 use Auth0\SDK\API\Management\Portals\PortalsClientInterface;
 use Auth0\SDK\API\Management\Prompts\PromptsClientInterface;
@@ -94,6 +99,7 @@ use Auth0\SDK\API\Management\TokenExchangeProfiles\TokenExchangeProfilesClientIn
 use Auth0\SDK\API\Management\UserAttributeProfiles\UserAttributeProfilesClientInterface;
 use Auth0\SDK\API\Management\UserBlocks\UserBlocksClientInterface;
 use Auth0\SDK\API\Management\Users\UsersClientInterface;
+use Auth0\SDK\API\Management\WorkloadIdentityIssuers\WorkloadIdentityIssuersClientInterface;
 use Auth0\SDK\API\Management\Anomaly\AnomalyClientInterface;
 use Auth0\SDK\API\Management\AttackProtection\AttackProtectionClientInterface;
 use Auth0\SDK\API\Management\Emails\EmailsClientInterface;
@@ -216,9 +222,19 @@ class Management implements ManagementInterface
     public LogsClient $logs;
 
     /**
+     * @var MetricStreamsClient $metricStreams
+     */
+    public MetricStreamsClient $metricStreams;
+
+    /**
      * @var NetworkAclsClient $networkAcls
      */
     public NetworkAclsClient $networkAcls;
+
+    /**
+     * @var OrganizationTemplatesClient $organizationTemplates
+     */
+    public OrganizationTemplatesClient $organizationTemplates;
 
     /**
      * @var OrganizationsClient $organizations
@@ -311,6 +327,11 @@ class Management implements ManagementInterface
     public UsersClient $users;
 
     /**
+     * @var WorkloadIdentityIssuersClient $workloadIdentityIssuers
+     */
+    public WorkloadIdentityIssuersClient $workloadIdentityIssuers;
+
+    /**
      * @var AnomalyClient $anomaly
      */
     public AnomalyClient $anomaly;
@@ -386,8 +407,8 @@ class Management implements ManagementInterface
             'Authorization' => "Bearer $token",
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'Auth0\SDK\API\Management',
-            'X-Fern-SDK-Version' => '9.7.0',
-            'User-Agent' => 'auth0/auth0-php/9.7.0',
+            'X-Fern-SDK-Version' => '9.8.0',
+            'User-Agent' => 'auth0/auth0-php/9.8.0',
         ];
 
         $this->options = $options ?? [];
@@ -430,7 +451,9 @@ class Management implements ManagementInterface
         $this->jobs = new JobsClient($this->client, $this->options);
         $this->logStreams = new LogStreamsClient($this->client, $this->options);
         $this->logs = new LogsClient($this->client, $this->options);
+        $this->metricStreams = new MetricStreamsClient($this->client, $this->options);
         $this->networkAcls = new NetworkAclsClient($this->client, $this->options);
+        $this->organizationTemplates = new OrganizationTemplatesClient($this->client, $this->options);
         $this->organizations = new OrganizationsClient($this->client, $this->options);
         $this->portals = new PortalsClient($this->client, $this->options);
         $this->prompts = new PromptsClient($this->client, $this->options);
@@ -449,6 +472,7 @@ class Management implements ManagementInterface
         $this->userAttributeProfiles = new UserAttributeProfilesClient($this->client, $this->options);
         $this->userBlocks = new UserBlocksClient($this->client, $this->options);
         $this->users = new UsersClient($this->client, $this->options);
+        $this->workloadIdentityIssuers = new WorkloadIdentityIssuersClient($this->client, $this->options);
         $this->anomaly = new AnomalyClient($this->client, $this->options);
         $this->attackProtection = new AttackProtectionClient($this->client, $this->options);
         $this->emails = new EmailsClient($this->client, $this->options);
@@ -636,11 +660,27 @@ class Management implements ManagementInterface
     }
 
     /**
+     * @return MetricStreamsClientInterface
+     */
+    public function getMetricStreams(): MetricStreamsClientInterface
+    {
+        return $this->metricStreams;
+    }
+
+    /**
      * @return NetworkAclsClientInterface
      */
     public function getNetworkAcls(): NetworkAclsClientInterface
     {
         return $this->networkAcls;
+    }
+
+    /**
+     * @return OrganizationTemplatesClientInterface
+     */
+    public function getOrganizationTemplates(): OrganizationTemplatesClientInterface
+    {
+        return $this->organizationTemplates;
     }
 
     /**
@@ -785,6 +825,14 @@ class Management implements ManagementInterface
     public function getUsers(): UsersClientInterface
     {
         return $this->users;
+    }
+
+    /**
+     * @return WorkloadIdentityIssuersClientInterface
+     */
+    public function getWorkloadIdentityIssuers(): WorkloadIdentityIssuersClientInterface
+    {
+        return $this->workloadIdentityIssuers;
     }
 
     /**

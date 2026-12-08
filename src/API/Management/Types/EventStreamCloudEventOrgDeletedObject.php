@@ -36,11 +36,18 @@ class EventStreamCloudEventOrgDeletedObject extends JsonSerializableType
     private ?array $metadata;
 
     /**
+     * @var ?bool $isAppEntitlementActive Whether app entitlement is active for this organization.
+     */
+    #[JsonProperty('is_app_entitlement_active')]
+    private ?bool $isAppEntitlementActive;
+
+    /**
      * @param array{
      *   id: string,
      *   name?: ?string,
      *   displayName?: ?string,
      *   metadata?: ?array<string, mixed>,
+     *   isAppEntitlementActive?: ?bool,
      * } $values
      */
     public function __construct(
@@ -50,6 +57,7 @@ class EventStreamCloudEventOrgDeletedObject extends JsonSerializableType
         $this->id = $values['id'];
         $this->displayName = $values['displayName'] ?? null;
         $this->metadata = $values['metadata'] ?? null;
+        $this->isAppEntitlementActive = $values['isAppEntitlementActive'] ?? null;
     }
 
     /**
@@ -121,6 +129,24 @@ class EventStreamCloudEventOrgDeletedObject extends JsonSerializableType
     {
         $this->metadata = $value;
         $this->_setField('metadata');
+        return $this;
+    }
+
+    /**
+     * @return ?bool
+     */
+    public function getIsAppEntitlementActive(): ?bool
+    {
+        return $this->isAppEntitlementActive;
+    }
+
+    /**
+     * @param ?bool $value
+     */
+    public function setIsAppEntitlementActive(?bool $value = null): self
+    {
+        $this->isAppEntitlementActive = $value;
+        $this->_setField('isAppEntitlementActive');
         return $this;
     }
 

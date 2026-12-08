@@ -9,6 +9,7 @@ use Auth0\SDK\API\Management\Types\CreatePhoneTemplateResponseContent;
 use Auth0\SDK\API\Management\Types\GetPhoneTemplateResponseContent;
 use Auth0\SDK\API\Management\Branding\Phone\Templates\Requests\UpdatePhoneTemplateRequestContent;
 use Auth0\SDK\API\Management\Types\UpdatePhoneTemplateResponseContent;
+use Auth0\SDK\API\Management\Branding\Phone\Templates\Requests\ResetPhoneTemplateRequestContent;
 use Auth0\SDK\API\Management\Types\ResetPhoneTemplateResponseContent;
 use Auth0\SDK\API\Management\Branding\Phone\Templates\Requests\CreatePhoneTemplateTestNotificationRequestContent;
 use Auth0\SDK\API\Management\Types\CreatePhoneTemplateTestNotificationResponseContent;
@@ -128,14 +129,12 @@ interface TemplatesClientInterface
      * ```php
      * $client->branding->phone->templates->reset(
      *     'id',
-     *     [
-     *         'key' => "value",
-     *     ],
+     *     new ResetPhoneTemplateRequestContent([]),
      * );
      * ```
      *
      * @param string $id
-     * @param mixed $request
+     * @param ResetPhoneTemplateRequestContent $request
      * @param ?array{
      *   baseUrl?: string,
      *   maxRetries?: int,
@@ -146,7 +145,7 @@ interface TemplatesClientInterface
      * } $options
      * @return ?ResetPhoneTemplateResponseContent
      */
-    public function reset(string $id, mixed $request, ?array $options = null): ?ResetPhoneTemplateResponseContent;
+    public function reset(string $id, ResetPhoneTemplateRequestContent $request = new ResetPhoneTemplateRequestContent(), ?array $options = null): ?ResetPhoneTemplateResponseContent;
 
     /**
      * Example:

@@ -9,10 +9,10 @@ use Auth0\SDK\API\Management\Core\Types\ArrayType;
 class AssociateOrganizationClientGrantResponseContent extends JsonSerializableType
 {
     /**
-     * @var ?string $id ID of the client grant.
+     * @var ?string $grantId ID of the client grant.
      */
-    #[JsonProperty('id')]
-    private ?string $id;
+    #[JsonProperty('grant_id')]
+    private ?string $grantId;
 
     /**
      * @var ?string $clientId ID of the client.
@@ -45,41 +45,57 @@ class AssociateOrganizationClientGrantResponseContent extends JsonSerializableTy
     private ?bool $allowAnyOrganization;
 
     /**
+     * @var value-of<ClientGrantSubjectTypeEnum> $subjectType
+     */
+    #[JsonProperty('subject_type')]
+    private string $subjectType;
+
+    /**
+     * @var ?bool $allowAllScopes If enabled, all scopes configured on the resource server are allowed for this grant.
+     */
+    #[JsonProperty('allow_all_scopes')]
+    private ?bool $allowAllScopes;
+
+    /**
      * @param array{
-     *   id?: ?string,
+     *   subjectType: value-of<ClientGrantSubjectTypeEnum>,
+     *   grantId?: ?string,
      *   clientId?: ?string,
      *   audience?: ?string,
      *   scope?: ?array<string>,
      *   organizationUsage?: ?value-of<OrganizationUsageEnum>,
      *   allowAnyOrganization?: ?bool,
+     *   allowAllScopes?: ?bool,
      * } $values
      */
     public function __construct(
-        array $values = [],
+        array $values,
     ) {
-        $this->id = $values['id'] ?? null;
+        $this->grantId = $values['grantId'] ?? null;
         $this->clientId = $values['clientId'] ?? null;
         $this->audience = $values['audience'] ?? null;
         $this->scope = $values['scope'] ?? null;
         $this->organizationUsage = $values['organizationUsage'] ?? null;
         $this->allowAnyOrganization = $values['allowAnyOrganization'] ?? null;
+        $this->subjectType = $values['subjectType'];
+        $this->allowAllScopes = $values['allowAllScopes'] ?? null;
     }
 
     /**
      * @return ?string
      */
-    public function getId(): ?string
+    public function getGrantId(): ?string
     {
-        return $this->id;
+        return $this->grantId;
     }
 
     /**
      * @param ?string $value
      */
-    public function setId(?string $value = null): self
+    public function setGrantId(?string $value = null): self
     {
-        $this->id = $value;
-        $this->_setField('id');
+        $this->grantId = $value;
+        $this->_setField('grantId');
         return $this;
     }
 
@@ -170,6 +186,42 @@ class AssociateOrganizationClientGrantResponseContent extends JsonSerializableTy
     {
         $this->allowAnyOrganization = $value;
         $this->_setField('allowAnyOrganization');
+        return $this;
+    }
+
+    /**
+     * @return value-of<ClientGrantSubjectTypeEnum>
+     */
+    public function getSubjectType(): string
+    {
+        return $this->subjectType;
+    }
+
+    /**
+     * @param value-of<ClientGrantSubjectTypeEnum> $value
+     */
+    public function setSubjectType(string $value): self
+    {
+        $this->subjectType = $value;
+        $this->_setField('subjectType');
+        return $this;
+    }
+
+    /**
+     * @return ?bool
+     */
+    public function getAllowAllScopes(): ?bool
+    {
+        return $this->allowAllScopes;
+    }
+
+    /**
+     * @param ?bool $value
+     */
+    public function setAllowAllScopes(?bool $value = null): self
+    {
+        $this->allowAllScopes = $value;
+        $this->_setField('allowAllScopes');
         return $this;
     }
 

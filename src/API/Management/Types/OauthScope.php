@@ -252,10 +252,17 @@ enum OauthScope: string
     case ReadClientProfiles = "read:client_profiles";
     case UpdateClientProfiles = "update:client_profiles";
     case DeleteClientProfiles = "delete:client_profiles";
+    case CreateWorkloadIdentityIssuers = "create:workload_identity_issuers";
+    case ReadWorkloadIdentityIssuers = "read:workload_identity_issuers";
+    case UpdateWorkloadIdentityIssuers = "update:workload_identity_issuers";
+    case DeleteWorkloadIdentityIssuers = "delete:workload_identity_issuers";
     case CreateOrganizationClients = "create:organization_clients";
     case ReadOrganizationClients = "read:organization_clients";
     case UpdateOrganizationClients = "update:organization_clients";
     case DeleteOrganizationClients = "delete:organization_clients";
+    case CreateOrganizationTemplates = "create:organization_templates";
+    case ReadOrganizationTemplates = "read:organization_templates";
+    case UpdateOrganizationTemplates = "update:organization_templates";
     case CreatePortals = "create:portals";
     case ReadPortals = "read:portals";
     case UpdatePortals = "update:portals";
