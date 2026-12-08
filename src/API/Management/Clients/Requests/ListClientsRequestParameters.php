@@ -57,6 +57,11 @@ class ListClientsRequestParameters extends JsonSerializableType
     private ?string $agentId;
 
     /**
+     * @var ?string $workloadIdentityIssuerId Optional filter by the workload identity issuer associated with the client.
+     */
+    private ?string $workloadIdentityIssuerId;
+
+    /**
      * @var ?string $q Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i>
      */
     private ?string $q;
@@ -73,6 +78,7 @@ class ListClientsRequestParameters extends JsonSerializableType
      *   appType?: ?string,
      *   externalClientId?: ?string,
      *   agentId?: ?string,
+     *   workloadIdentityIssuerId?: ?string,
      *   q?: ?string,
      * } $values
      */
@@ -89,6 +95,7 @@ class ListClientsRequestParameters extends JsonSerializableType
         $this->appType = $values['appType'] ?? null;
         $this->externalClientId = $values['externalClientId'] ?? null;
         $this->agentId = $values['agentId'] ?? null;
+        $this->workloadIdentityIssuerId = $values['workloadIdentityIssuerId'] ?? null;
         $this->q = $values['q'] ?? null;
     }
 
@@ -269,6 +276,24 @@ class ListClientsRequestParameters extends JsonSerializableType
     {
         $this->agentId = $value;
         $this->_setField('agentId');
+        return $this;
+    }
+
+    /**
+     * @return ?string
+     */
+    public function getWorkloadIdentityIssuerId(): ?string
+    {
+        return $this->workloadIdentityIssuerId;
+    }
+
+    /**
+     * @param ?string $value
+     */
+    public function setWorkloadIdentityIssuerId(?string $value = null): self
+    {
+        $this->workloadIdentityIssuerId = $value;
+        $this->_setField('workloadIdentityIssuerId');
         return $this;
     }
 

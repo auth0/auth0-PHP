@@ -27,6 +27,12 @@ class ListRolesOffsetPaginatedResponseContent extends JsonSerializableType
     private float $total;
 
     /**
+     * @var ?bool $totalIsCapped True if counting stopped before reaching the true size of the result set, in which case `total` is a lower bound (the true size is `total` or greater). When false, `total` is the full count. This field may be omitted.
+     */
+    #[JsonProperty('total_is_capped')]
+    private ?bool $totalIsCapped;
+
+    /**
      * @var ?array<Role> $roles
      */
     #[JsonProperty('roles'), ArrayType([Role::class])]
@@ -37,6 +43,7 @@ class ListRolesOffsetPaginatedResponseContent extends JsonSerializableType
      *   start: float,
      *   limit: float,
      *   total: float,
+     *   totalIsCapped?: ?bool,
      *   roles?: ?array<Role>,
      * } $values
      */
@@ -46,6 +53,7 @@ class ListRolesOffsetPaginatedResponseContent extends JsonSerializableType
         $this->start = $values['start'];
         $this->limit = $values['limit'];
         $this->total = $values['total'];
+        $this->totalIsCapped = $values['totalIsCapped'] ?? null;
         $this->roles = $values['roles'] ?? null;
     }
 
@@ -100,6 +108,24 @@ class ListRolesOffsetPaginatedResponseContent extends JsonSerializableType
     {
         $this->total = $value;
         $this->_setField('total');
+        return $this;
+    }
+
+    /**
+     * @return ?bool
+     */
+    public function getTotalIsCapped(): ?bool
+    {
+        return $this->totalIsCapped;
+    }
+
+    /**
+     * @param ?bool $value
+     */
+    public function setTotalIsCapped(?bool $value = null): self
+    {
+        $this->totalIsCapped = $value;
+        $this->_setField('totalIsCapped');
         return $this;
     }
 

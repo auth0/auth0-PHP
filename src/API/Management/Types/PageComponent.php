@@ -18,6 +18,7 @@ class PageComponent extends JsonSerializableType
      *   |'page:component:auth0:my_organization:domain_table'
      *   |'page:component:auth0:my_organization:member_management'
      *   |'page:component:auth0:my_organization:details_edit'
+     *   |'page:component:auth0:my_organization:sso_provider_management'
      *   |'page:component:auth0:my_account:passkey_management'
      *   |'page:component:auth0:my_account:mfa_management'
      *   |'_unknown'
@@ -36,6 +37,7 @@ class PageComponent extends JsonSerializableType
      *   |PageComponentAuth0MyOrganizationDomainTable
      *   |PageComponentAuth0MyOrganizationMemberManagement
      *   |PageComponentAuth0MyOrganizationDetailsEdit
+     *   |PageComponentAuth0MyOrganizationSsoProviderManagement
      *   |PageComponentAuth0MyAccountPasskeyManagement
      *   |PageComponentAuth0MyAccountMfaManagement
      *   |mixed
@@ -55,6 +57,7 @@ class PageComponent extends JsonSerializableType
      *   |'page:component:auth0:my_organization:domain_table'
      *   |'page:component:auth0:my_organization:member_management'
      *   |'page:component:auth0:my_organization:details_edit'
+     *   |'page:component:auth0:my_organization:sso_provider_management'
      *   |'page:component:auth0:my_account:passkey_management'
      *   |'page:component:auth0:my_account:mfa_management'
      *   |'_unknown'
@@ -69,6 +72,7 @@ class PageComponent extends JsonSerializableType
      *   |PageComponentAuth0MyOrganizationDomainTable
      *   |PageComponentAuth0MyOrganizationMemberManagement
      *   |PageComponentAuth0MyOrganizationDetailsEdit
+     *   |PageComponentAuth0MyOrganizationSsoProviderManagement
      *   |PageComponentAuth0MyAccountPasskeyManagement
      *   |PageComponentAuth0MyAccountMfaManagement
      *   |mixed
@@ -93,6 +97,7 @@ class PageComponent extends JsonSerializableType
      *   |'page:component:auth0:my_organization:domain_table'
      *   |'page:component:auth0:my_organization:member_management'
      *   |'page:component:auth0:my_organization:details_edit'
+     *   |'page:component:auth0:my_organization:sso_provider_management'
      *   |'page:component:auth0:my_account:passkey_management'
      *   |'page:component:auth0:my_account:mfa_management'
      *   |'_unknown'
@@ -114,6 +119,7 @@ class PageComponent extends JsonSerializableType
      *   |PageComponentAuth0MyOrganizationDomainTable
      *   |PageComponentAuth0MyOrganizationMemberManagement
      *   |PageComponentAuth0MyOrganizationDetailsEdit
+     *   |PageComponentAuth0MyOrganizationSsoProviderManagement
      *   |PageComponentAuth0MyAccountPasskeyManagement
      *   |PageComponentAuth0MyAccountMfaManagement
      *   |mixed
@@ -229,6 +235,18 @@ class PageComponent extends JsonSerializableType
         return new PageComponent([
             'type' => 'page:component:auth0:my_organization:details_edit',
             'value' => $pageComponentAuth0MyOrganizationDetailsEdit,
+        ]);
+    }
+
+    /**
+     * @param PageComponentAuth0MyOrganizationSsoProviderManagement $pageComponentAuth0MyOrganizationSsoProviderManagement
+     * @return PageComponent
+     */
+    public static function pageComponentAuth0MyOrganizationSsoProviderManagement(PageComponentAuth0MyOrganizationSsoProviderManagement $pageComponentAuth0MyOrganizationSsoProviderManagement): PageComponent
+    {
+        return new PageComponent([
+            'type' => 'page:component:auth0:my_organization:sso_provider_management',
+            'value' => $pageComponentAuth0MyOrganizationSsoProviderManagement,
         ]);
     }
 
@@ -457,6 +475,28 @@ class PageComponent extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isPageComponentAuth0MyOrganizationSsoProviderManagement(): bool
+    {
+        return $this->value instanceof PageComponentAuth0MyOrganizationSsoProviderManagement && $this->type === 'page:component:auth0:my_organization:sso_provider_management';
+    }
+
+    /**
+     * @return PageComponentAuth0MyOrganizationSsoProviderManagement
+     */
+    public function asPageComponentAuth0MyOrganizationSsoProviderManagement(): PageComponentAuth0MyOrganizationSsoProviderManagement
+    {
+        if (!($this->value instanceof PageComponentAuth0MyOrganizationSsoProviderManagement && $this->type === 'page:component:auth0:my_organization:sso_provider_management')) {
+            throw new Exception(
+                "Expected page:component:auth0:my_organization:sso_provider_management; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isPageComponentAuth0MyAccountPasskeyManagement(): bool
     {
         return $this->value instanceof PageComponentAuth0MyAccountPasskeyManagement && $this->type === 'page:component:auth0:my_account:passkey_management';
@@ -554,6 +594,10 @@ class PageComponent extends JsonSerializableType
                 $value = $this->asPageComponentAuth0MyOrganizationDetailsEdit()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'page:component:auth0:my_organization:sso_provider_management':
+                $value = $this->asPageComponentAuth0MyOrganizationSsoProviderManagement()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'page:component:auth0:my_account:passkey_management':
                 $value = $this->asPageComponentAuth0MyAccountPasskeyManagement()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -624,6 +668,9 @@ class PageComponent extends JsonSerializableType
                 break;
             case 'page:component:auth0:my_organization:details_edit':
                 $args['value'] = PageComponentAuth0MyOrganizationDetailsEdit::jsonDeserialize($data);
+                break;
+            case 'page:component:auth0:my_organization:sso_provider_management':
+                $args['value'] = PageComponentAuth0MyOrganizationSsoProviderManagement::jsonDeserialize($data);
                 break;
             case 'page:component:auth0:my_account:passkey_management':
                 $args['value'] = PageComponentAuth0MyAccountPasskeyManagement::jsonDeserialize($data);

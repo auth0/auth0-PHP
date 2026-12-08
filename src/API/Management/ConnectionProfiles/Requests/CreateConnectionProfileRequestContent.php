@@ -10,6 +10,7 @@ use Auth0\SDK\API\Management\Core\Types\ArrayType;
 use Auth0\SDK\API\Management\Types\ConnectionProfileConfig;
 use Auth0\SDK\API\Management\Types\ConnectionProfileStrategyOverrides;
 use Auth0\SDK\API\Management\Types\ConnectionProfileProvisioning;
+use Auth0\SDK\API\Management\Types\ConnectionProfileDomainAliasesConfig;
 use Auth0\SDK\API\Management\Types\ConnectionProfileCrossAppAccessResourceApp;
 
 class CreateConnectionProfileRequestContent extends JsonSerializableType
@@ -57,6 +58,12 @@ class CreateConnectionProfileRequestContent extends JsonSerializableType
     private ?ConnectionProfileProvisioning $provisioning;
 
     /**
+     * @var ?ConnectionProfileDomainAliasesConfig $domainAliasesConfig
+     */
+    #[JsonProperty('domain_aliases_config')]
+    private ?ConnectionProfileDomainAliasesConfig $domainAliasesConfig;
+
+    /**
      * @var ?ConnectionProfileCrossAppAccessResourceApp $crossAppAccessResourceApp
      */
     #[JsonProperty('cross_app_access_resource_app')]
@@ -71,6 +78,7 @@ class CreateConnectionProfileRequestContent extends JsonSerializableType
      *   connectionConfig?: ?ConnectionProfileConfig,
      *   strategyOverrides?: ?ConnectionProfileStrategyOverrides,
      *   provisioning?: ?ConnectionProfileProvisioning,
+     *   domainAliasesConfig?: ?ConnectionProfileDomainAliasesConfig,
      *   crossAppAccessResourceApp?: ?ConnectionProfileCrossAppAccessResourceApp,
      * } $values
      */
@@ -84,6 +92,7 @@ class CreateConnectionProfileRequestContent extends JsonSerializableType
         $this->connectionConfig = $values['connectionConfig'] ?? null;
         $this->strategyOverrides = $values['strategyOverrides'] ?? null;
         $this->provisioning = $values['provisioning'] ?? null;
+        $this->domainAliasesConfig = $values['domainAliasesConfig'] ?? null;
         $this->crossAppAccessResourceApp = $values['crossAppAccessResourceApp'] ?? null;
     }
 
@@ -210,6 +219,24 @@ class CreateConnectionProfileRequestContent extends JsonSerializableType
     {
         $this->provisioning = $value;
         $this->_setField('provisioning');
+        return $this;
+    }
+
+    /**
+     * @return ?ConnectionProfileDomainAliasesConfig
+     */
+    public function getDomainAliasesConfig(): ?ConnectionProfileDomainAliasesConfig
+    {
+        return $this->domainAliasesConfig;
+    }
+
+    /**
+     * @param ?ConnectionProfileDomainAliasesConfig $value
+     */
+    public function setDomainAliasesConfig(?ConnectionProfileDomainAliasesConfig $value = null): self
+    {
+        $this->domainAliasesConfig = $value;
+        $this->_setField('domainAliasesConfig');
         return $this;
     }
 

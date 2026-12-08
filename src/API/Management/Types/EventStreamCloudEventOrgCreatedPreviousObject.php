@@ -42,12 +42,19 @@ class EventStreamCloudEventOrgCreatedPreviousObject extends JsonSerializableType
     private ?EventStreamCloudEventOrgCreatedPreviousObjectBranding $branding;
 
     /**
+     * @var ?bool $isAppEntitlementActive Whether app entitlement is active for this organization.
+     */
+    #[JsonProperty('is_app_entitlement_active')]
+    private ?bool $isAppEntitlementActive;
+
+    /**
      * @param array{
      *   id: string,
      *   name?: ?string,
      *   displayName?: ?string,
      *   metadata?: ?array<string, mixed>,
      *   branding?: ?EventStreamCloudEventOrgCreatedPreviousObjectBranding,
+     *   isAppEntitlementActive?: ?bool,
      * } $values
      */
     public function __construct(
@@ -58,6 +65,7 @@ class EventStreamCloudEventOrgCreatedPreviousObject extends JsonSerializableType
         $this->displayName = $values['displayName'] ?? null;
         $this->metadata = $values['metadata'] ?? null;
         $this->branding = $values['branding'] ?? null;
+        $this->isAppEntitlementActive = $values['isAppEntitlementActive'] ?? null;
     }
 
     /**
@@ -147,6 +155,24 @@ class EventStreamCloudEventOrgCreatedPreviousObject extends JsonSerializableType
     {
         $this->branding = $value;
         $this->_setField('branding');
+        return $this;
+    }
+
+    /**
+     * @return ?bool
+     */
+    public function getIsAppEntitlementActive(): ?bool
+    {
+        return $this->isAppEntitlementActive;
+    }
+
+    /**
+     * @param ?bool $value
+     */
+    public function setIsAppEntitlementActive(?bool $value = null): self
+    {
+        $this->isAppEntitlementActive = $value;
+        $this->_setField('isAppEntitlementActive');
         return $this;
     }
 
