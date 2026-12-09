@@ -45,17 +45,31 @@ class OrganizationClientGrant extends JsonSerializableType
     private ?bool $allowAnyOrganization;
 
     /**
+     * @var value-of<ClientGrantSubjectTypeEnum> $subjectType
+     */
+    #[JsonProperty('subject_type')]
+    private string $subjectType;
+
+    /**
+     * @var ?bool $allowAllScopes If enabled, all scopes configured on the resource server are allowed for this grant.
+     */
+    #[JsonProperty('allow_all_scopes')]
+    private ?bool $allowAllScopes;
+
+    /**
      * @param array{
+     *   subjectType: value-of<ClientGrantSubjectTypeEnum>,
      *   id?: ?string,
      *   clientId?: ?string,
      *   audience?: ?string,
      *   scope?: ?array<string>,
      *   organizationUsage?: ?value-of<OrganizationUsageEnum>,
      *   allowAnyOrganization?: ?bool,
+     *   allowAllScopes?: ?bool,
      * } $values
      */
     public function __construct(
-        array $values = [],
+        array $values,
     ) {
         $this->id = $values['id'] ?? null;
         $this->clientId = $values['clientId'] ?? null;
@@ -63,6 +77,8 @@ class OrganizationClientGrant extends JsonSerializableType
         $this->scope = $values['scope'] ?? null;
         $this->organizationUsage = $values['organizationUsage'] ?? null;
         $this->allowAnyOrganization = $values['allowAnyOrganization'] ?? null;
+        $this->subjectType = $values['subjectType'];
+        $this->allowAllScopes = $values['allowAllScopes'] ?? null;
     }
 
     /**
@@ -170,6 +186,42 @@ class OrganizationClientGrant extends JsonSerializableType
     {
         $this->allowAnyOrganization = $value;
         $this->_setField('allowAnyOrganization');
+        return $this;
+    }
+
+    /**
+     * @return value-of<ClientGrantSubjectTypeEnum>
+     */
+    public function getSubjectType(): string
+    {
+        return $this->subjectType;
+    }
+
+    /**
+     * @param value-of<ClientGrantSubjectTypeEnum> $value
+     */
+    public function setSubjectType(string $value): self
+    {
+        $this->subjectType = $value;
+        $this->_setField('subjectType');
+        return $this;
+    }
+
+    /**
+     * @return ?bool
+     */
+    public function getAllowAllScopes(): ?bool
+    {
+        return $this->allowAllScopes;
+    }
+
+    /**
+     * @param ?bool $value
+     */
+    public function setAllowAllScopes(?bool $value = null): self
+    {
+        $this->allowAllScopes = $value;
+        $this->_setField('allowAllScopes');
         return $this;
     }
 

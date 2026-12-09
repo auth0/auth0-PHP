@@ -4,6 +4,8 @@ namespace Auth0\SDK\API\Management\Types;
 
 use Auth0\SDK\API\Management\Core\Json\JsonSerializableType;
 use Auth0\SDK\API\Management\Core\Json\JsonProperty;
+use DateTime;
+use Auth0\SDK\API\Management\Core\Types\Date;
 
 class ResetPhoneTemplateResponseContent extends JsonSerializableType
 {
@@ -50,10 +52,24 @@ class ResetPhoneTemplateResponseContent extends JsonSerializableType
     private bool $disabled;
 
     /**
+     * @var DateTime $createdAt The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+     */
+    #[JsonProperty('created_at'), Date(Date::TYPE_DATETIME)]
+    private DateTime $createdAt;
+
+    /**
+     * @var DateTime $updatedAt The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+     */
+    #[JsonProperty('updated_at'), Date(Date::TYPE_DATETIME)]
+    private DateTime $updatedAt;
+
+    /**
      * @param array{
      *   content: PhoneTemplateContent,
      *   type: value-of<PhoneTemplateNotificationTypeEnum>,
      *   disabled: bool,
+     *   createdAt: DateTime,
+     *   updatedAt: DateTime,
      *   id?: ?string,
      *   channel?: ?string,
      *   customizable?: ?bool,
@@ -70,6 +86,8 @@ class ResetPhoneTemplateResponseContent extends JsonSerializableType
         $this->content = $values['content'];
         $this->type = $values['type'];
         $this->disabled = $values['disabled'];
+        $this->createdAt = $values['createdAt'];
+        $this->updatedAt = $values['updatedAt'];
     }
 
     /**
@@ -195,6 +213,42 @@ class ResetPhoneTemplateResponseContent extends JsonSerializableType
     {
         $this->disabled = $value;
         $this->_setField('disabled');
+        return $this;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getCreatedAt(): DateTime
+    {
+        return $this->createdAt;
+    }
+
+    /**
+     * @param DateTime $value
+     */
+    public function setCreatedAt(DateTime $value): self
+    {
+        $this->createdAt = $value;
+        $this->_setField('createdAt');
+        return $this;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getUpdatedAt(): DateTime
+    {
+        return $this->updatedAt;
+    }
+
+    /**
+     * @param DateTime $value
+     */
+    public function setUpdatedAt(DateTime $value): self
+    {
+        $this->updatedAt = $value;
+        $this->_setField('updatedAt');
         return $this;
     }
 

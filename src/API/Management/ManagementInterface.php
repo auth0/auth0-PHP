@@ -24,7 +24,9 @@ use Auth0\SDK\API\Management\Hooks\HooksClientInterface;
 use Auth0\SDK\API\Management\Jobs\JobsClientInterface;
 use Auth0\SDK\API\Management\LogStreams\LogStreamsClientInterface;
 use Auth0\SDK\API\Management\Logs\LogsClientInterface;
+use Auth0\SDK\API\Management\MetricStreams\MetricStreamsClientInterface;
 use Auth0\SDK\API\Management\NetworkAcls\NetworkAclsClientInterface;
+use Auth0\SDK\API\Management\OrganizationTemplates\OrganizationTemplatesClientInterface;
 use Auth0\SDK\API\Management\Organizations\OrganizationsClientInterface;
 use Auth0\SDK\API\Management\Portals\PortalsClientInterface;
 use Auth0\SDK\API\Management\Prompts\PromptsClientInterface;
@@ -43,6 +45,7 @@ use Auth0\SDK\API\Management\TokenExchangeProfiles\TokenExchangeProfilesClientIn
 use Auth0\SDK\API\Management\UserAttributeProfiles\UserAttributeProfilesClientInterface;
 use Auth0\SDK\API\Management\UserBlocks\UserBlocksClientInterface;
 use Auth0\SDK\API\Management\Users\UsersClientInterface;
+use Auth0\SDK\API\Management\WorkloadIdentityIssuers\WorkloadIdentityIssuersClientInterface;
 use Auth0\SDK\API\Management\Anomaly\AnomalyClientInterface;
 use Auth0\SDK\API\Management\AttackProtection\AttackProtectionClientInterface;
 use Auth0\SDK\API\Management\Emails\EmailsClientInterface;
@@ -165,9 +168,19 @@ interface ManagementInterface
     public function getLogs(): LogsClientInterface;
 
     /**
+     * @return MetricStreamsClientInterface
+     */
+    public function getMetricStreams(): MetricStreamsClientInterface;
+
+    /**
      * @return NetworkAclsClientInterface
      */
     public function getNetworkAcls(): NetworkAclsClientInterface;
+
+    /**
+     * @return OrganizationTemplatesClientInterface
+     */
+    public function getOrganizationTemplates(): OrganizationTemplatesClientInterface;
 
     /**
      * @return OrganizationsClientInterface
@@ -258,6 +271,11 @@ interface ManagementInterface
      * @return UsersClientInterface
      */
     public function getUsers(): UsersClientInterface;
+
+    /**
+     * @return WorkloadIdentityIssuersClientInterface
+     */
+    public function getWorkloadIdentityIssuers(): WorkloadIdentityIssuersClientInterface;
 
     /**
      * @return AnomalyClientInterface
