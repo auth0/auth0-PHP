@@ -1,5 +1,16 @@
 # Change Log
 
+## [9.9.0](https://github.com/auth0/auth0-PHP/tree/9.9.0) (2026-12-09)
+[Full Changelog](https://github.com/auth0/auth0-PHP/compare/9.8.0...9.9.0)
+
+**Added**
+
+- feat!: add Workload Federation, Metric Streams and Organization Templates [\#908](https://github.com/auth0/auth0-PHP/pull/908) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Fixed**
+
+- fix: replace deprecated mb_ereg functions in filterString() [\#913](https://github.com/auth0/auth0-PHP/pull/913) ([dominikhajduk](https://github.com/dominikhajduk))
+
 ## [9.8.0](https://github.com/auth0/auth0-PHP/tree/9.8.0) (2026-11-23)
 [Full Changelog](https://github.com/auth0/auth0-PHP/compare/9.7.0...9.8.0)
 
