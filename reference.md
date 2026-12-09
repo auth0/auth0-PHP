@@ -2025,6 +2025,7 @@ $client->clients->list(
         'appType' => 'app_type',
         'externalClientId' => 'external_client_id',
         'agentId' => 'agent_id',
+        'workloadIdentityIssuerId' => 'workload_identity_issuer_id',
         'q' => 'q',
     ]),
 );
@@ -2115,6 +2116,14 @@ $client->clients->list(
 <dd>
 
 **$agentId:** `?string` — Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$workloadIdentityIssuerId:** `?string` — Optional filter by the workload identity issuer associated with the client.
     
 </dd>
 </dl>
@@ -3900,6 +3909,14 @@ $client->connectionProfiles->create(
 <dl>
 <dd>
 
+**$domainAliasesConfig:** `?ConnectionProfileDomainAliasesConfig` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$crossAppAccessResourceApp:** `?ConnectionProfileCrossAppAccessResourceApp` 
     
 </dd>
@@ -4221,6 +4238,14 @@ $client->connectionProfiles->update(
 <dd>
 
 **$provisioning:** `?ConnectionProfileProvisioning` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$domainAliasesConfig:** `?ConnectionProfileDomainAliasesConfig` 
     
 </dd>
 </dl>
@@ -9372,6 +9397,345 @@ $client->logs->get(
 </dl>
 </details>
 
+## MetricStreams
+<details><summary><code>$client-&gt;metricStreams-&gt;list($request) -> ?ListMetricStreamsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of metric streams available in your tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->metricStreams->list(
+    new ListMetricStreamsRequestParameters([
+        'from' => 'from',
+        'take' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$from:** `?string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$take:** `?int` — Number of results per page. Defaults to 50.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;metricStreams-&gt;create($request) -> DatadogMetricStream|OtlpMetricStream|CloudWatchMetricStream|null</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new metric stream. The request body must contain the properties of the metric stream to be created.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->metricStreams->create(
+    new CreateMetricStreamDatadogRequestContent([
+        'name' => 'name',
+        'subscriptions' => [
+            new MetricTypes([
+                'metricType' => MetricStreamMetricTypeEnum::Auth0ApiRequestCount->value,
+            ]),
+        ],
+        'destination' => new DatadogMetricStreamDestination([
+            'type' => DatadogDestinationTypeEnum::Datadog->value,
+            'configuration' => new DatadogMetricStreamConfiguration([
+                'site' => 'site',
+                'apiKey' => 'api_key',
+            ]),
+        ]),
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$request:** `CreateMetricStreamDatadogRequestContent|CreateMetricStreamOtlpRequestContent|CreateMetricStreamCloudWatchRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;metricStreams-&gt;get($id) -> DatadogMetricStream|OtlpMetricStream|CloudWatchMetricStream|null</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details about a single metric stream specified by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->metricStreams->get(
+    'id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — Unique identifier for the metric stream.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;metricStreams-&gt;delete($id)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a metric stream specified by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->metricStreams->delete(
+    'id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — Unique identifier for the metric stream.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;metricStreams-&gt;update($id, $request) -> DatadogMetricStream|OtlpMetricStream|CloudWatchMetricStream|null</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a metric stream specified by ID. The request body must contain the updated properties of the metric stream.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->metricStreams->update(
+    'id',
+    new UpdateMetricStreamRequestContent([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — Unique identifier for the metric stream.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$name:** `?string` — Name of the metric stream.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subscriptions:** `?array` — List of metric types subscribed to in this stream.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$destination:** `DatadogMetricStreamDestination|OtlpMetricStreamDestination|CloudWatchMetricStreamDestination|null` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## NetworkAcls
 <details><summary><code>$client-&gt;networkAcls-&gt;list($request) -> ?ListNetworkAclsOffsetPaginatedResponseContent</code></summary>
 <dl>
@@ -9822,6 +10186,524 @@ $client->networkAcls->update(
 <dd>
 
 **$rule:** `?NetworkAclRule` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## OrganizationTemplates
+<details><summary><code>$client-&gt;organizationTemplates-&gt;list($request) -> ?ListOrganizationTemplatesPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of Organization Templates. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizationTemplates->list(
+    new ListOrganizationTemplatesRequestParameters([
+        'from' => 'from',
+        'take' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$from:** `?string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$take:** `?int` — Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;organizationTemplates-&gt;create($request) -> ?OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an Organization Template.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizationTemplates->create(
+    new CreateOrganizationTemplateRequestContent([
+        'name' => 'name',
+        'organizationDeletionBehavior' => OrganizationDeletionBehaviorEnum::Allow->value,
+        'enforcePermissionCeiling' => true,
+        'enforceSelfAssignmentRestriction' => true,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$name:** `string` — The name of the organization template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$isDefault:** `?bool` — Whether this is the default template applied to new organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$organizationDeletionBehavior:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$connectionDeletionBehavior:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enforcePermissionCeiling:** `bool` — Whether to enforce permission ceiling for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enforceSelfAssignmentRestriction:** `bool` — Whether to enforce self-assignment restrictions for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$connectionProfileId:** `?string` — The connection profile to apply to new connections.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$userAttributeProfileId:** `?string` — The user attribute profile to apply to organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$allowedStrategies:** `?array` — List of allowed connection strategies for this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$invitationLandingClientId:** `?string` — The client ID for the invitation landing page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$adminRolesAssignment:** `?array` — Default admin roles to assign to organization creators.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$useForOrganizationDiscovery:** `?OrganizationTemplateUseForOrganizationDiscovery` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$thirdPartyClientAccess:** `?OrganizationTemplateThirdPartyClientAccess` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;organizationTemplates-&gt;get($id) -> ?OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details about a single Organization Template specified by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizationTemplates->get(
+    'id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;organizationTemplates-&gt;update($id, $request) -> ?OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the details of a specific Organization Template.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizationTemplates->update(
+    'id',
+    new UpdateOrganizationTemplateRequestContent([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$name:** `?string` — The name of the organization template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$isDefault:** `?bool` — Whether this is the default template applied to new organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$organizationDeletionBehavior:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$connectionDeletionBehavior:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enforcePermissionCeiling:** `?bool` — Whether to enforce permission ceiling for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enforceSelfAssignmentRestriction:** `?bool` — Whether to enforce self-assignment restrictions for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$connectionProfileId:** `?string` — The connection profile to apply to new connections.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$userAttributeProfileId:** `?string` — The user attribute profile to apply to organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$allowedStrategies:** `?array` — List of allowed connection strategies for this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$invitationLandingClientId:** `?string` — The client ID for the invitation landing page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$adminRolesAssignment:** `?array` — Default admin roles to assign to organization creators.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$useForOrganizationDiscovery:** `?OrganizationTemplateUseForOrganizationDiscovery` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$thirdPartyClientAccess:** `?OrganizationTemplateThirdPartyClientAccess` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;organizationTemplates-&gt;listOrganizations($id, $request) -> ?ListTemplateOrganizationsPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of organizations assigned to an Organization Template. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizationTemplates->listOrganizations(
+    'id',
+    new ListTemplateOrganizationsRequestParameters([
+        'from' => 'from',
+        'take' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — The ID of the organization template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$from:** `?string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$take:** `?int` — Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
     
 </dd>
 </dl>
@@ -12324,6 +13206,8 @@ $client->resourceServers->update(
 Retrieve a list of roles. Includes roles created in your tenant and, when `owner_id=auth0` is supplied, Auth0-managed System Roles.
 
 **Note**: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.
+
+**Note**: When `include_totals=true`, the response may include a `total_is_capped` boolean. When `true`, `total` is a lower bound and the actual number of roles may be greater.
 </dd>
 </dl>
 </dd>
@@ -16543,6 +17427,358 @@ $client->users->revokeAccess(
 </dl>
 </details>
 
+## WorkloadIdentityIssuers
+<details><summary><code>$client-&gt;workloadIdentityIssuers-&gt;list($request) -> ?ListWorkloadIdentityIssuersPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the tenant's workload identity issuers, newest first by <code>created_at</code>. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workloadIdentityIssuers->list(
+    new ListWorkloadIdentityIssuersRequestParameters([
+        'from' => 'from',
+        'take' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$from:** `?string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$take:** `?int` — Number of results per page. Defaults to 50; values that are not a positive integer fall back to 50 and values above 100 are capped at 100.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;workloadIdentityIssuers-&gt;create($request) -> ?WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a workload identity issuer for the tenant. A tenant may hold at most 10 issuers, and the <code>issuer</code> URL is unique per tenant, so a duplicate returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workloadIdentityIssuers->create(
+    new CreateWorkloadIdentityIssuerRequestContent([
+        'issuer' => 'issuer',
+        'jwksUri' => 'jwks_uri',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$displayName:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$issuer:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$jwksUri:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mappings:** `?array` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;workloadIdentityIssuers-&gt;get($issuerId) -> ?WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single workload identity issuer by its identifier. Returns <code>404</code> if no issuer with the given ID exists for the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workloadIdentityIssuers->get(
+    'issuer_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issuerId:** `string` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;workloadIdentityIssuers-&gt;delete($issuerId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a workload identity issuer. Idempotent: returns <code>204 No Content</code> whether or not an issuer with the given ID existed. Deleting an issuer that a client is still associated with returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workloadIdentityIssuers->delete(
+    'issuer_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issuerId:** `string` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;workloadIdentityIssuers-&gt;update($issuerId, $request) -> ?WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a workload identity issuer. Omitted top-level fields remain unchanged, and a supplied <code>mappings</code> replaces the stored array. <code>issuer</code> and <code>jwks_uri</code> cannot be cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workloadIdentityIssuers->update(
+    'issuer_id',
+    new UpdateWorkloadIdentityIssuerRequestContent([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issuerId:** `string` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$displayName:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$issuer:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$jwksUri:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mappings:** `?array` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Actions Versions
 <details><summary><code>$client-&gt;actions-&gt;versions-&gt;list($actionId, $request) -> ?ListActionVersionsPaginatedResponseContent</code></summary>
 <dl>
@@ -19904,9 +21140,7 @@ $client->branding->phone->templates->update(
 ```php
 $client->branding->phone->templates->reset(
     'id',
-    [
-        'key' => "value",
-    ],
+    new ResetPhoneTemplateRequestContent([]),
 );
 ```
 </dd>
@@ -19923,14 +21157,6 @@ $client->branding->phone->templates->reset(
 <dd>
 
 **$id:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$request:** `mixed` 
     
 </dd>
 </dl>
@@ -31515,6 +32741,193 @@ $client->organizations->members->delete(
 <dd>
 
 **$members:** `array` — List of user IDs to remove from the organization.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organizations OrganizationTemplate
+<details><summary><code>$client-&gt;organizations-&gt;organizationTemplate-&gt;get($id) -> ?OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the organization template assigned to a specific organization. Returns the template object if one is explicitly assigned, or a 404 if no template is assigned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizations->organizationTemplate->get(
+    'id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — ID of the organization.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;organizations-&gt;organizationTemplate-&gt;assignOrganizationTemplate($id, $templateId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Assign an Organization Template to an organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizations->organizationTemplate->assignOrganizationTemplate(
+    'id',
+    'template_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$templateId:** `string` — The ID of the organization template to assign.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;organizations-&gt;organizationTemplate-&gt;unassignOrganizationTemplate($id, $templateId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove an Organization Template assignment from an organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizations->organizationTemplate->unassignOrganizationTemplate(
+    'id',
+    'template_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$templateId:** `string` — The ID of the organization template to unassign.
     
 </dd>
 </dl>

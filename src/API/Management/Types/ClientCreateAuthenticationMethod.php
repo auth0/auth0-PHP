@@ -29,10 +29,17 @@ class ClientCreateAuthenticationMethod extends JsonSerializableType
     private ?CreateClientAuthenticationMethodSelfSignedTlsClientAuth $selfSignedTlsClientAuth;
 
     /**
+     * @var ?ClientCreateAuthenticationMethodWorkloadFederation $workloadFederation
+     */
+    #[JsonProperty('workload_federation')]
+    private ?ClientCreateAuthenticationMethodWorkloadFederation $workloadFederation;
+
+    /**
      * @param array{
      *   privateKeyJwt?: ?ClientCreateAuthenticationMethodPrivateKeyJwt,
      *   tlsClientAuth?: ?ClientCreateAuthenticationMethodTlsClientAuth,
      *   selfSignedTlsClientAuth?: ?CreateClientAuthenticationMethodSelfSignedTlsClientAuth,
+     *   workloadFederation?: ?ClientCreateAuthenticationMethodWorkloadFederation,
      * } $values
      */
     public function __construct(
@@ -41,6 +48,7 @@ class ClientCreateAuthenticationMethod extends JsonSerializableType
         $this->privateKeyJwt = $values['privateKeyJwt'] ?? null;
         $this->tlsClientAuth = $values['tlsClientAuth'] ?? null;
         $this->selfSignedTlsClientAuth = $values['selfSignedTlsClientAuth'] ?? null;
+        $this->workloadFederation = $values['workloadFederation'] ?? null;
     }
 
     /**
@@ -94,6 +102,24 @@ class ClientCreateAuthenticationMethod extends JsonSerializableType
     {
         $this->selfSignedTlsClientAuth = $value;
         $this->_setField('selfSignedTlsClientAuth');
+        return $this;
+    }
+
+    /**
+     * @return ?ClientCreateAuthenticationMethodWorkloadFederation
+     */
+    public function getWorkloadFederation(): ?ClientCreateAuthenticationMethodWorkloadFederation
+    {
+        return $this->workloadFederation;
+    }
+
+    /**
+     * @param ?ClientCreateAuthenticationMethodWorkloadFederation $value
+     */
+    public function setWorkloadFederation(?ClientCreateAuthenticationMethodWorkloadFederation $value = null): self
+    {
+        $this->workloadFederation = $value;
+        $this->_setField('workloadFederation');
         return $this;
     }
 

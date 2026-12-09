@@ -125,6 +125,7 @@ class ClientsClient implements ClientsClientInterface
      *         'appType' => 'app_type',
      *         'externalClientId' => 'external_client_id',
      *         'agentId' => 'agent_id',
+     *         'workloadIdentityIssuerId' => 'workload_identity_issuer_id',
      *         'q' => 'q',
      *     ]),
      * );
@@ -768,6 +769,9 @@ class ClientsClient implements ClientsClientInterface
         }
         if ($request->getAgentId() != null) {
             $query['agent_id'] = $request->getAgentId();
+        }
+        if ($request->getWorkloadIdentityIssuerId() != null) {
+            $query['workload_identity_issuer_id'] = $request->getWorkloadIdentityIssuerId();
         }
         if ($request->getQ() != null) {
             $query['q'] = $request->getQ();

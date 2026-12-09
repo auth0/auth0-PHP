@@ -22,6 +22,9 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |'group.role.assigned'
      *   |'group.role.deleted'
      *   |'group.updated'
+     *   |'organization.client.added'
+     *   |'organization.client.removed'
+     *   |'organization.client.updated'
      *   |'organization.connection.added'
      *   |'organization.connection.removed'
      *   |'organization.connection.updated'
@@ -34,8 +37,13 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |'organization.member.role.assigned'
      *   |'organization.member.role.deleted'
      *   |'organization.updated'
+     *   |'role.created'
+     *   |'role.deleted'
+     *   |'role.updated'
      *   |'user.created'
      *   |'user.deleted'
+     *   |'user.role.assigned'
+     *   |'user.role.deleted'
      *   |'user.updated'
      *   |'error'
      *   |'offset-only'
@@ -56,6 +64,9 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |EventStreamCloudEventGroupRoleAssigned
      *   |EventStreamCloudEventGroupRoleDeleted
      *   |EventStreamCloudEventGroupUpdated
+     *   |EventStreamCloudEventOrgClientAdded
+     *   |EventStreamCloudEventOrgClientRemoved
+     *   |EventStreamCloudEventOrgClientUpdated
      *   |EventStreamCloudEventOrgConnectionAdded
      *   |EventStreamCloudEventOrgConnectionRemoved
      *   |EventStreamCloudEventOrgConnectionUpdated
@@ -68,8 +79,13 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |EventStreamCloudEventOrgMemberRoleAssigned
      *   |EventStreamCloudEventOrgMemberRoleDeleted
      *   |EventStreamCloudEventOrgUpdated
+     *   |EventStreamCloudEventRoleCreated
+     *   |EventStreamCloudEventRoleDeleted
+     *   |EventStreamCloudEventRoleUpdated
      *   |EventStreamCloudEventUserCreated
      *   |EventStreamCloudEventUserDeleted
+     *   |EventStreamCloudEventUserRoleAssigned
+     *   |EventStreamCloudEventUserRoleDeleted
      *   |EventStreamCloudEventUserUpdated
      *   |EventStreamCloudEventErrorMessage
      *   |EventStreamCloudEventOffsetOnlyMessage
@@ -91,6 +107,9 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |'group.role.assigned'
      *   |'group.role.deleted'
      *   |'group.updated'
+     *   |'organization.client.added'
+     *   |'organization.client.removed'
+     *   |'organization.client.updated'
      *   |'organization.connection.added'
      *   |'organization.connection.removed'
      *   |'organization.connection.updated'
@@ -103,8 +122,13 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |'organization.member.role.assigned'
      *   |'organization.member.role.deleted'
      *   |'organization.updated'
+     *   |'role.created'
+     *   |'role.deleted'
+     *   |'role.updated'
      *   |'user.created'
      *   |'user.deleted'
+     *   |'user.role.assigned'
+     *   |'user.role.deleted'
      *   |'user.updated'
      *   |'error'
      *   |'offset-only'
@@ -121,6 +145,9 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |EventStreamCloudEventGroupRoleAssigned
      *   |EventStreamCloudEventGroupRoleDeleted
      *   |EventStreamCloudEventGroupUpdated
+     *   |EventStreamCloudEventOrgClientAdded
+     *   |EventStreamCloudEventOrgClientRemoved
+     *   |EventStreamCloudEventOrgClientUpdated
      *   |EventStreamCloudEventOrgConnectionAdded
      *   |EventStreamCloudEventOrgConnectionRemoved
      *   |EventStreamCloudEventOrgConnectionUpdated
@@ -133,8 +160,13 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |EventStreamCloudEventOrgMemberRoleAssigned
      *   |EventStreamCloudEventOrgMemberRoleDeleted
      *   |EventStreamCloudEventOrgUpdated
+     *   |EventStreamCloudEventRoleCreated
+     *   |EventStreamCloudEventRoleDeleted
+     *   |EventStreamCloudEventRoleUpdated
      *   |EventStreamCloudEventUserCreated
      *   |EventStreamCloudEventUserDeleted
+     *   |EventStreamCloudEventUserRoleAssigned
+     *   |EventStreamCloudEventUserRoleDeleted
      *   |EventStreamCloudEventUserUpdated
      *   |EventStreamCloudEventErrorMessage
      *   |EventStreamCloudEventOffsetOnlyMessage
@@ -161,6 +193,9 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |'group.role.assigned'
      *   |'group.role.deleted'
      *   |'group.updated'
+     *   |'organization.client.added'
+     *   |'organization.client.removed'
+     *   |'organization.client.updated'
      *   |'organization.connection.added'
      *   |'organization.connection.removed'
      *   |'organization.connection.updated'
@@ -173,8 +208,13 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |'organization.member.role.assigned'
      *   |'organization.member.role.deleted'
      *   |'organization.updated'
+     *   |'role.created'
+     *   |'role.deleted'
+     *   |'role.updated'
      *   |'user.created'
      *   |'user.deleted'
+     *   |'user.role.assigned'
+     *   |'user.role.deleted'
      *   |'user.updated'
      *   |'error'
      *   |'offset-only'
@@ -198,6 +238,9 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |EventStreamCloudEventGroupRoleAssigned
      *   |EventStreamCloudEventGroupRoleDeleted
      *   |EventStreamCloudEventGroupUpdated
+     *   |EventStreamCloudEventOrgClientAdded
+     *   |EventStreamCloudEventOrgClientRemoved
+     *   |EventStreamCloudEventOrgClientUpdated
      *   |EventStreamCloudEventOrgConnectionAdded
      *   |EventStreamCloudEventOrgConnectionRemoved
      *   |EventStreamCloudEventOrgConnectionUpdated
@@ -210,8 +253,13 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
      *   |EventStreamCloudEventOrgMemberRoleAssigned
      *   |EventStreamCloudEventOrgMemberRoleDeleted
      *   |EventStreamCloudEventOrgUpdated
+     *   |EventStreamCloudEventRoleCreated
+     *   |EventStreamCloudEventRoleDeleted
+     *   |EventStreamCloudEventRoleUpdated
      *   |EventStreamCloudEventUserCreated
      *   |EventStreamCloudEventUserDeleted
+     *   |EventStreamCloudEventUserRoleAssigned
+     *   |EventStreamCloudEventUserRoleDeleted
      *   |EventStreamCloudEventUserUpdated
      *   |EventStreamCloudEventErrorMessage
      *   |EventStreamCloudEventOffsetOnlyMessage
@@ -340,6 +388,42 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
         return new EventStreamSubscribeEventsResponseContent([
             'type' => 'group.updated',
             'value' => $groupUpdated,
+        ]);
+    }
+
+    /**
+     * @param EventStreamCloudEventOrgClientAdded $organizationClientAdded
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function organizationClientAdded(EventStreamCloudEventOrgClientAdded $organizationClientAdded): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'organization.client.added',
+            'value' => $organizationClientAdded,
+        ]);
+    }
+
+    /**
+     * @param EventStreamCloudEventOrgClientRemoved $organizationClientRemoved
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function organizationClientRemoved(EventStreamCloudEventOrgClientRemoved $organizationClientRemoved): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'organization.client.removed',
+            'value' => $organizationClientRemoved,
+        ]);
+    }
+
+    /**
+     * @param EventStreamCloudEventOrgClientUpdated $organizationClientUpdated
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function organizationClientUpdated(EventStreamCloudEventOrgClientUpdated $organizationClientUpdated): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'organization.client.updated',
+            'value' => $organizationClientUpdated,
         ]);
     }
 
@@ -488,6 +572,42 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
     }
 
     /**
+     * @param EventStreamCloudEventRoleCreated $roleCreated
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function roleCreated(EventStreamCloudEventRoleCreated $roleCreated): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'role.created',
+            'value' => $roleCreated,
+        ]);
+    }
+
+    /**
+     * @param EventStreamCloudEventRoleDeleted $roleDeleted
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function roleDeleted(EventStreamCloudEventRoleDeleted $roleDeleted): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'role.deleted',
+            'value' => $roleDeleted,
+        ]);
+    }
+
+    /**
+     * @param EventStreamCloudEventRoleUpdated $roleUpdated
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function roleUpdated(EventStreamCloudEventRoleUpdated $roleUpdated): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'role.updated',
+            'value' => $roleUpdated,
+        ]);
+    }
+
+    /**
      * @param EventStreamCloudEventUserCreated $userCreated
      * @return EventStreamSubscribeEventsResponseContent
      */
@@ -508,6 +628,30 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
         return new EventStreamSubscribeEventsResponseContent([
             'type' => 'user.deleted',
             'value' => $userDeleted,
+        ]);
+    }
+
+    /**
+     * @param EventStreamCloudEventUserRoleAssigned $userRoleAssigned
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function userRoleAssigned(EventStreamCloudEventUserRoleAssigned $userRoleAssigned): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'user.role.assigned',
+            'value' => $userRoleAssigned,
+        ]);
+    }
+
+    /**
+     * @param EventStreamCloudEventUserRoleDeleted $userRoleDeleted
+     * @return EventStreamSubscribeEventsResponseContent
+     */
+    public static function userRoleDeleted(EventStreamCloudEventUserRoleDeleted $userRoleDeleted): EventStreamSubscribeEventsResponseContent
+    {
+        return new EventStreamSubscribeEventsResponseContent([
+            'type' => 'user.role.deleted',
+            'value' => $userRoleDeleted,
         ]);
     }
 
@@ -761,6 +905,72 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
         if (!($this->value instanceof EventStreamCloudEventGroupUpdated && $this->type === 'group.updated')) {
             throw new Exception(
                 "Expected group.updated; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isOrganizationClientAdded(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventOrgClientAdded && $this->type === 'organization.client.added';
+    }
+
+    /**
+     * @return EventStreamCloudEventOrgClientAdded
+     */
+    public function asOrganizationClientAdded(): EventStreamCloudEventOrgClientAdded
+    {
+        if (!($this->value instanceof EventStreamCloudEventOrgClientAdded && $this->type === 'organization.client.added')) {
+            throw new Exception(
+                "Expected organization.client.added; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isOrganizationClientRemoved(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventOrgClientRemoved && $this->type === 'organization.client.removed';
+    }
+
+    /**
+     * @return EventStreamCloudEventOrgClientRemoved
+     */
+    public function asOrganizationClientRemoved(): EventStreamCloudEventOrgClientRemoved
+    {
+        if (!($this->value instanceof EventStreamCloudEventOrgClientRemoved && $this->type === 'organization.client.removed')) {
+            throw new Exception(
+                "Expected organization.client.removed; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isOrganizationClientUpdated(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventOrgClientUpdated && $this->type === 'organization.client.updated';
+    }
+
+    /**
+     * @return EventStreamCloudEventOrgClientUpdated
+     */
+    public function asOrganizationClientUpdated(): EventStreamCloudEventOrgClientUpdated
+    {
+        if (!($this->value instanceof EventStreamCloudEventOrgClientUpdated && $this->type === 'organization.client.updated')) {
+            throw new Exception(
+                "Expected organization.client.updated; got " . $this->type . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -1034,6 +1244,72 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isRoleCreated(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventRoleCreated && $this->type === 'role.created';
+    }
+
+    /**
+     * @return EventStreamCloudEventRoleCreated
+     */
+    public function asRoleCreated(): EventStreamCloudEventRoleCreated
+    {
+        if (!($this->value instanceof EventStreamCloudEventRoleCreated && $this->type === 'role.created')) {
+            throw new Exception(
+                "Expected role.created; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isRoleDeleted(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventRoleDeleted && $this->type === 'role.deleted';
+    }
+
+    /**
+     * @return EventStreamCloudEventRoleDeleted
+     */
+    public function asRoleDeleted(): EventStreamCloudEventRoleDeleted
+    {
+        if (!($this->value instanceof EventStreamCloudEventRoleDeleted && $this->type === 'role.deleted')) {
+            throw new Exception(
+                "Expected role.deleted; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isRoleUpdated(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventRoleUpdated && $this->type === 'role.updated';
+    }
+
+    /**
+     * @return EventStreamCloudEventRoleUpdated
+     */
+    public function asRoleUpdated(): EventStreamCloudEventRoleUpdated
+    {
+        if (!($this->value instanceof EventStreamCloudEventRoleUpdated && $this->type === 'role.updated')) {
+            throw new Exception(
+                "Expected role.updated; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isUserCreated(): bool
     {
         return $this->value instanceof EventStreamCloudEventUserCreated && $this->type === 'user.created';
@@ -1069,6 +1345,50 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
         if (!($this->value instanceof EventStreamCloudEventUserDeleted && $this->type === 'user.deleted')) {
             throw new Exception(
                 "Expected user.deleted; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isUserRoleAssigned(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventUserRoleAssigned && $this->type === 'user.role.assigned';
+    }
+
+    /**
+     * @return EventStreamCloudEventUserRoleAssigned
+     */
+    public function asUserRoleAssigned(): EventStreamCloudEventUserRoleAssigned
+    {
+        if (!($this->value instanceof EventStreamCloudEventUserRoleAssigned && $this->type === 'user.role.assigned')) {
+            throw new Exception(
+                "Expected user.role.assigned; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isUserRoleDeleted(): bool
+    {
+        return $this->value instanceof EventStreamCloudEventUserRoleDeleted && $this->type === 'user.role.deleted';
+    }
+
+    /**
+     * @return EventStreamCloudEventUserRoleDeleted
+     */
+    public function asUserRoleDeleted(): EventStreamCloudEventUserRoleDeleted
+    {
+        if (!($this->value instanceof EventStreamCloudEventUserRoleDeleted && $this->type === 'user.role.deleted')) {
+            throw new Exception(
+                "Expected user.role.deleted; got " . $this->type . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -1201,6 +1521,18 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
                 $value = $this->asGroupUpdated()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'organization.client.added':
+                $value = $this->asOrganizationClientAdded()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'organization.client.removed':
+                $value = $this->asOrganizationClientRemoved()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'organization.client.updated':
+                $value = $this->asOrganizationClientUpdated()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'organization.connection.added':
                 $value = $this->asOrganizationConnectionAdded()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -1249,12 +1581,32 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
                 $value = $this->asOrganizationUpdated()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'role.created':
+                $value = $this->asRoleCreated()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'role.deleted':
+                $value = $this->asRoleDeleted()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'role.updated':
+                $value = $this->asRoleUpdated()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'user.created':
                 $value = $this->asUserCreated()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'user.deleted':
                 $value = $this->asUserDeleted()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'user.role.assigned':
+                $value = $this->asUserRoleAssigned()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'user.role.deleted':
+                $value = $this->asUserRoleDeleted()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'user.updated':
@@ -1335,6 +1687,15 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
             case 'group.updated':
                 $args['value'] = EventStreamCloudEventGroupUpdated::jsonDeserialize($data);
                 break;
+            case 'organization.client.added':
+                $args['value'] = EventStreamCloudEventOrgClientAdded::jsonDeserialize($data);
+                break;
+            case 'organization.client.removed':
+                $args['value'] = EventStreamCloudEventOrgClientRemoved::jsonDeserialize($data);
+                break;
+            case 'organization.client.updated':
+                $args['value'] = EventStreamCloudEventOrgClientUpdated::jsonDeserialize($data);
+                break;
             case 'organization.connection.added':
                 $args['value'] = EventStreamCloudEventOrgConnectionAdded::jsonDeserialize($data);
                 break;
@@ -1371,11 +1732,26 @@ class EventStreamSubscribeEventsResponseContent extends JsonSerializableType
             case 'organization.updated':
                 $args['value'] = EventStreamCloudEventOrgUpdated::jsonDeserialize($data);
                 break;
+            case 'role.created':
+                $args['value'] = EventStreamCloudEventRoleCreated::jsonDeserialize($data);
+                break;
+            case 'role.deleted':
+                $args['value'] = EventStreamCloudEventRoleDeleted::jsonDeserialize($data);
+                break;
+            case 'role.updated':
+                $args['value'] = EventStreamCloudEventRoleUpdated::jsonDeserialize($data);
+                break;
             case 'user.created':
                 $args['value'] = EventStreamCloudEventUserCreated::jsonDeserialize($data);
                 break;
             case 'user.deleted':
                 $args['value'] = EventStreamCloudEventUserDeleted::jsonDeserialize($data);
+                break;
+            case 'user.role.assigned':
+                $args['value'] = EventStreamCloudEventUserRoleAssigned::jsonDeserialize($data);
+                break;
+            case 'user.role.deleted':
+                $args['value'] = EventStreamCloudEventUserRoleDeleted::jsonDeserialize($data);
                 break;
             case 'user.updated':
                 $args['value'] = EventStreamCloudEventUserUpdated::jsonDeserialize($data);

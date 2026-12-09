@@ -20,10 +20,10 @@ class GetBrandingDefaultThemeResponseContent extends JsonSerializableType
     private BrandingThemeColors $colors;
 
     /**
-     * @var string $displayName Display Name
+     * @var ?string $displayName Display Name
      */
     #[JsonProperty('displayName')]
-    private string $displayName;
+    private ?string $displayName;
 
     /**
      * @var BrandingThemeFonts $fonts
@@ -59,11 +59,11 @@ class GetBrandingDefaultThemeResponseContent extends JsonSerializableType
      * @param array{
      *   borders: BrandingThemeBorders,
      *   colors: BrandingThemeColors,
-     *   displayName: string,
      *   fonts: BrandingThemeFonts,
      *   pageBackground: BrandingThemePageBackground,
      *   themeId: string,
      *   widget: BrandingThemeWidget,
+     *   displayName?: ?string,
      *   identifiers?: ?BrandingThemeIdentifiers,
      * } $values
      */
@@ -72,7 +72,7 @@ class GetBrandingDefaultThemeResponseContent extends JsonSerializableType
     ) {
         $this->borders = $values['borders'];
         $this->colors = $values['colors'];
-        $this->displayName = $values['displayName'];
+        $this->displayName = $values['displayName'] ?? null;
         $this->fonts = $values['fonts'];
         $this->identifiers = $values['identifiers'] ?? null;
         $this->pageBackground = $values['pageBackground'];
@@ -117,17 +117,17 @@ class GetBrandingDefaultThemeResponseContent extends JsonSerializableType
     }
 
     /**
-     * @return string
+     * @return ?string
      */
-    public function getDisplayName(): string
+    public function getDisplayName(): ?string
     {
         return $this->displayName;
     }
 
     /**
-     * @param string $value
+     * @param ?string $value
      */
-    public function setDisplayName(string $value): self
+    public function setDisplayName(?string $value = null): self
     {
         $this->displayName = $value;
         $this->_setField('displayName');
