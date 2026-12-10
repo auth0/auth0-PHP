@@ -3,8 +3,6 @@ name: Create a repository tag
 #
 # Creates a tag with the given version.
 #
-# TODO: Remove once the common repo is public.
-#
 
 inputs:
   token:
