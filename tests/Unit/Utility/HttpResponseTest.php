@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Auth0\SDK\Utility\HttpResponse;
 use Auth0\Tests\Utilities\HttpResponseGenerator;
+use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Message\ResponseInterface;
 
 uses()->group('utility', 'utility.http_response', 'networking');
@@ -39,7 +40,7 @@ test('getHeaders() returns the expected response', function(): void {
 
 test('getContent() returns the expected response', function(): void {
     $response = $this->createMock(ResponseInterface::class);
-    $response->method('getBody')->willReturn(123);
+    $response->method('getBody')->willReturn(Utils::streamFor('123'));
 
     expect(HttpResponse::getContent($response))
         ->toEqual('123');
@@ -47,7 +48,7 @@ test('getContent() returns the expected response', function(): void {
 
 test('decodeContent() returns the expected response', function(): void {
     $response = $this->createMock(ResponseInterface::class);
-    $response->method('getBody')->willReturn(json_encode(['Hello World' => uniqid()]));
+    $response->method('getBody')->willReturn(Utils::streamFor(json_encode(['Hello World' => uniqid()])));
 
     expect(HttpResponse::decodeContent($response))
         ->toBeArray()
