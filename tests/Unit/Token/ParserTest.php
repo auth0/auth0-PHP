@@ -36,6 +36,24 @@ it('throws an exception with json error on decoding claims', function(
     fn() => $this->configuration
 ]])->throws(InvalidTokenException::class, 'Malformed UTF-8 characters, possibly incorrectly encoded');
 
+it('throws an exception when the headers segment is not a JSON object', function(
+    SdkConfiguration $configuration
+): void {
+    // "MQ" is base64url for "1", which decodes to an integer instead of an object
+    new Parser($configuration, sprintf('MQ.%s.%s', uniqid(), uniqid()));
+})->with(['mocked configured' => [
+    fn() => $this->configuration
+]])->throws(InvalidTokenException::class, 'The token headers segment must be a JSON object');
+
+it('throws an exception when the claims segment is not a JSON object', function(
+    SdkConfiguration $configuration
+): void {
+    // "eyJhbGciOiJSUzI1NiJ9" is {"alg":"RS256"}; "MQ" is base64url for "1"
+    new Parser($configuration, sprintf('eyJhbGciOiJSUzI1NiJ9.MQ.%s', uniqid()));
+})->with(['mocked configured' => [
+    fn() => $this->configuration
+]])->throws(InvalidTokenException::class, 'The token claims segment must be a JSON object');
+
 it('throws an exception with malformed token separators', function(
     SdkConfiguration $configuration
 ): void {
