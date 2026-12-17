@@ -296,7 +296,14 @@ final class Parser
     ): ?array {
         $decoded = base64_decode(strtr($claims, '-_', '+/'), true);
         if (false !== $decoded) {
-            return json_decode($decoded, true, 512, JSON_THROW_ON_ERROR);
+            $result = json_decode($decoded, true, 512, JSON_THROW_ON_ERROR);
+
+            if (! is_array($result)) {
+                throw new JsonException('The token claims segment must be a JSON object');
+            }
+
+            /** @var array<array<int|string>|int|string> $result */
+            return $result;
         }
 
         return null;
@@ -318,7 +325,14 @@ final class Parser
     ): ?array {
         $decoded = base64_decode(strtr($headers, '-_', '+/'), true);
         if (false !== $decoded) {
-            return json_decode($decoded, true, 512, JSON_THROW_ON_ERROR);
+            $result = json_decode($decoded, true, 512, JSON_THROW_ON_ERROR);
+
+            if (! is_array($result)) {
+                throw new JsonException('The token headers segment must be a JSON object');
+            }
+
+            /** @var array<int|string> $result */
+            return $result;
         }
 
         return null;
