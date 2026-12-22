@@ -4,6 +4,7 @@ namespace Auth0\SDK\API\Management\Types;
 
 use Auth0\SDK\API\Management\Core\Json\JsonSerializableType;
 use Auth0\SDK\API\Management\Core\Json\JsonProperty;
+use Auth0\SDK\API\Management\Core\Types\Union;
 
 /**
  * The role assigned to the user in the organization.
@@ -23,9 +24,35 @@ class EventStreamCloudEventOrgMemberRoleAssignedObjectRole extends JsonSerializa
     private string $name;
 
     /**
+     * @var (
+     *    value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum>
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum>
+     * )|null $type
+     */
+    #[JsonProperty('type'), Union('string', 'null')]
+    private string|null $type;
+
+    /**
+     * @var (
+     *    string
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId1Enum>
+     * )|null $ownerId
+     */
+    #[JsonProperty('owner_id'), Union('string', 'null')]
+    private string|null $ownerId;
+
+    /**
      * @param array{
      *   id: string,
      *   name: string,
+     *   type?: (
+     *    value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum>
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum>
+     * )|null,
+     *   ownerId?: (
+     *    string
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId1Enum>
+     * )|null,
      * } $values
      */
     public function __construct(
@@ -33,6 +60,8 @@ class EventStreamCloudEventOrgMemberRoleAssignedObjectRole extends JsonSerializa
     ) {
         $this->id = $values['id'];
         $this->name = $values['name'];
+        $this->type = $values['type'] ?? null;
+        $this->ownerId = $values['ownerId'] ?? null;
     }
 
     /**
@@ -68,6 +97,54 @@ class EventStreamCloudEventOrgMemberRoleAssignedObjectRole extends JsonSerializa
     {
         $this->name = $value;
         $this->_setField('name');
+        return $this;
+    }
+
+    /**
+     * @return (
+     *    value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum>
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum>
+     * )|null
+     */
+    public function getType(): string|null
+    {
+        return $this->type;
+    }
+
+    /**
+     * @param (
+     *    value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum>
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum>
+     * )|null $value
+     */
+    public function setType(string|null $value = null): self
+    {
+        $this->type = $value;
+        $this->_setField('type');
+        return $this;
+    }
+
+    /**
+     * @return (
+     *    string
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId1Enum>
+     * )|null
+     */
+    public function getOwnerId(): string|null
+    {
+        return $this->ownerId;
+    }
+
+    /**
+     * @param (
+     *    string
+     *   |value-of<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId1Enum>
+     * )|null $value
+     */
+    public function setOwnerId(string|null $value = null): self
+    {
+        $this->ownerId = $value;
+        $this->_setField('ownerId');
         return $this;
     }
 

@@ -5,10 +5,13 @@ namespace Auth0\SDK\API\Management\Types;
 use Auth0\SDK\API\Management\Core\Json\JsonSerializableType;
 use Auth0\SDK\API\Management\Core\Json\JsonProperty;
 
+/**
+ * A reference to a client containing only the client ID.
+ */
 class EventStreamCloudEventOrgClientUpdatedPreviousObjectClient extends JsonSerializableType
 {
     /**
-     * @var string $id The ID of the client.
+     * @var string $id The client identifier.
      */
     #[JsonProperty('id')]
     private string $id;

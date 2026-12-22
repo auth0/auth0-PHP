@@ -4,6 +4,8 @@ namespace Auth0\SDK\API\Management\Traits;
 
 use Auth0\SDK\API\Management\Types\ConnectionConnectionSettings;
 use Auth0\SDK\API\Management\Types\ConnectionDpopSigningAlgEnum;
+use Auth0\SDK\API\Management\Types\ConnectionIdTokenEncryptedResponseAlgEnum;
+use Auth0\SDK\API\Management\Types\ConnectionIdTokenEncryptedResponseEncEnum;
 use Auth0\SDK\API\Management\Types\ConnectionIdTokenSignedResponseAlgEnum;
 use Auth0\SDK\API\Management\Types\ConnectionOptionsOidcMetadata;
 use Auth0\SDK\API\Management\Types\ConnectionSetUserRootAttributesEnum;
@@ -27,12 +29,15 @@ use Auth0\SDK\API\Management\Core\Types\Union;
  * @property ?value-of<ConnectionDpopSigningAlgEnum> $dpopSigningAlg
  * @property ?bool $enablePushedAuthorizationRequests
  * @property ?string $iconUrl
+ * @property ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum> $idTokenEncryptedResponseAlg
+ * @property ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>> $idTokenEncryptedResponseEncs
  * @property ?bool $idTokenSessionExpirySupported
  * @property ?array<value-of<ConnectionIdTokenSignedResponseAlgEnum>> $idTokenSignedResponseAlgs
  * @property ?string $issuer
  * @property ?string $jwksUri
  * @property ?ConnectionOptionsOidcMetadata $oidcMetadata
  * @property ?string $pushedAuthorizationRequestEndpoint
+ * @property ?bool $requireIdTokenEncryptedResponse
  * @property ?string $scope
  * @property ?bool $sendBackChannelNonce
  * @property ?value-of<ConnectionSetUserRootAttributesEnum> $setUserRootAttributes
@@ -99,6 +104,18 @@ trait ConnectionOptionsCommonOidc
     private ?string $iconUrl;
 
     /**
+     * @var ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum> $idTokenEncryptedResponseAlg
+     */
+    #[JsonProperty('id_token_encrypted_response_alg')]
+    private ?string $idTokenEncryptedResponseAlg;
+
+    /**
+     * @var ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>> $idTokenEncryptedResponseEncs
+     */
+    #[JsonProperty('id_token_encrypted_response_encs'), ArrayType(['string'])]
+    private ?array $idTokenEncryptedResponseEncs;
+
+    /**
      * @var ?bool $idTokenSessionExpirySupported
      */
     #[JsonProperty('id_token_session_expiry_supported')]
@@ -133,6 +150,12 @@ trait ConnectionOptionsCommonOidc
      */
     #[JsonProperty('pushed_authorization_request_endpoint')]
     private ?string $pushedAuthorizationRequestEndpoint;
+
+    /**
+     * @var ?bool $requireIdTokenEncryptedResponse
+     */
+    #[JsonProperty('require_id_token_encrypted_response')]
+    private ?bool $requireIdTokenEncryptedResponse;
 
     /**
      * @var ?string $scope
@@ -348,6 +371,42 @@ trait ConnectionOptionsCommonOidc
     }
 
     /**
+     * @return ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum>
+     */
+    public function getIdTokenEncryptedResponseAlg(): ?string
+    {
+        return $this->idTokenEncryptedResponseAlg;
+    }
+
+    /**
+     * @param ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum> $value
+     */
+    public function setIdTokenEncryptedResponseAlg(?string $value = null): self
+    {
+        $this->idTokenEncryptedResponseAlg = $value;
+        $this->_setField('idTokenEncryptedResponseAlg');
+        return $this;
+    }
+
+    /**
+     * @return ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>>
+     */
+    public function getIdTokenEncryptedResponseEncs(): ?array
+    {
+        return $this->idTokenEncryptedResponseEncs;
+    }
+
+    /**
+     * @param ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>> $value
+     */
+    public function setIdTokenEncryptedResponseEncs(?array $value = null): self
+    {
+        $this->idTokenEncryptedResponseEncs = $value;
+        $this->_setField('idTokenEncryptedResponseEncs');
+        return $this;
+    }
+
+    /**
      * @return ?bool
      */
     public function getIdTokenSessionExpirySupported(): ?bool
@@ -452,6 +511,24 @@ trait ConnectionOptionsCommonOidc
     {
         $this->pushedAuthorizationRequestEndpoint = $value;
         $this->_setField('pushedAuthorizationRequestEndpoint');
+        return $this;
+    }
+
+    /**
+     * @return ?bool
+     */
+    public function getRequireIdTokenEncryptedResponse(): ?bool
+    {
+        return $this->requireIdTokenEncryptedResponse;
+    }
+
+    /**
+     * @param ?bool $value
+     */
+    public function setRequireIdTokenEncryptedResponse(?bool $value = null): self
+    {
+        $this->requireIdTokenEncryptedResponse = $value;
+        $this->_setField('requireIdTokenEncryptedResponse');
         return $this;
     }
 

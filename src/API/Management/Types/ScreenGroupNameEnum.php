@@ -30,6 +30,7 @@ enum ScreenGroupNameEnum: string
     case ResetPasswordMfaSmsChallenge = "reset-password-mfa-sms-challenge";
     case ResetPasswordMfaVoiceChallenge = "reset-password-mfa-voice-challenge";
     case ResetPasswordMfaWebauthnPlatformChallenge = "reset-password-mfa-webauthn-platform-challenge";
+    case ResetPasswordMfaPasskeyChallenge = "reset-password-mfa-passkey-challenge";
     case ResetPasswordMfaWebauthnRoamingChallenge = "reset-password-mfa-webauthn-roaming-challenge";
     case CustomForm = "custom-form";
     case Consent = "consent";
@@ -60,6 +61,9 @@ enum ScreenGroupNameEnum: string
     case MfaWebauthnEnrollmentSuccess = "mfa-webauthn-enrollment-success";
     case MfaWebauthnError = "mfa-webauthn-error";
     case MfaWebauthnNotAvailableError = "mfa-webauthn-not-available-error";
+    case MfaPasskeyChallenge = "mfa-passkey-challenge";
+    case MfaPasskeyError = "mfa-passkey-error";
+    case MfaPasskeyNotAvailableError = "mfa-passkey-not-available-error";
     case MfaCountryCodes = "mfa-country-codes";
     case MfaSmsEnrollment = "mfa-sms-enrollment";
     case MfaSmsChallenge = "mfa-sms-challenge";

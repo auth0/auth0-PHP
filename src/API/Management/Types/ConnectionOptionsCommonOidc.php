@@ -61,6 +61,18 @@ class ConnectionOptionsCommonOidc extends JsonSerializableType
     private ?string $iconUrl;
 
     /**
+     * @var ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum> $idTokenEncryptedResponseAlg
+     */
+    #[JsonProperty('id_token_encrypted_response_alg')]
+    private ?string $idTokenEncryptedResponseAlg;
+
+    /**
+     * @var ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>> $idTokenEncryptedResponseEncs
+     */
+    #[JsonProperty('id_token_encrypted_response_encs'), ArrayType(['string'])]
+    private ?array $idTokenEncryptedResponseEncs;
+
+    /**
      * @var ?bool $idTokenSessionExpirySupported
      */
     #[JsonProperty('id_token_session_expiry_supported')]
@@ -95,6 +107,12 @@ class ConnectionOptionsCommonOidc extends JsonSerializableType
      */
     #[JsonProperty('pushed_authorization_request_endpoint')]
     private ?string $pushedAuthorizationRequestEndpoint;
+
+    /**
+     * @var ?bool $requireIdTokenEncryptedResponse
+     */
+    #[JsonProperty('require_id_token_encrypted_response')]
+    private ?bool $requireIdTokenEncryptedResponse;
 
     /**
      * @var ?string $scope
@@ -175,12 +193,15 @@ class ConnectionOptionsCommonOidc extends JsonSerializableType
      *   dpopSigningAlg?: ?value-of<ConnectionDpopSigningAlgEnum>,
      *   enablePushedAuthorizationRequests?: ?bool,
      *   iconUrl?: ?string,
+     *   idTokenEncryptedResponseAlg?: ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum>,
+     *   idTokenEncryptedResponseEncs?: ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>>,
      *   idTokenSessionExpirySupported?: ?bool,
      *   idTokenSignedResponseAlgs?: ?array<value-of<ConnectionIdTokenSignedResponseAlgEnum>>,
      *   issuer?: ?string,
      *   jwksUri?: ?string,
      *   oidcMetadata?: ?ConnectionOptionsOidcMetadata,
      *   pushedAuthorizationRequestEndpoint?: ?string,
+     *   requireIdTokenEncryptedResponse?: ?bool,
      *   scope?: ?string,
      *   sendBackChannelNonce?: ?bool,
      *   setUserRootAttributes?: ?value-of<ConnectionSetUserRootAttributesEnum>,
@@ -208,12 +229,15 @@ class ConnectionOptionsCommonOidc extends JsonSerializableType
         $this->dpopSigningAlg = $values['dpopSigningAlg'] ?? null;
         $this->enablePushedAuthorizationRequests = $values['enablePushedAuthorizationRequests'] ?? null;
         $this->iconUrl = $values['iconUrl'] ?? null;
+        $this->idTokenEncryptedResponseAlg = $values['idTokenEncryptedResponseAlg'] ?? null;
+        $this->idTokenEncryptedResponseEncs = $values['idTokenEncryptedResponseEncs'] ?? null;
         $this->idTokenSessionExpirySupported = $values['idTokenSessionExpirySupported'] ?? null;
         $this->idTokenSignedResponseAlgs = $values['idTokenSignedResponseAlgs'] ?? null;
         $this->issuer = $values['issuer'] ?? null;
         $this->jwksUri = $values['jwksUri'] ?? null;
         $this->oidcMetadata = $values['oidcMetadata'] ?? null;
         $this->pushedAuthorizationRequestEndpoint = $values['pushedAuthorizationRequestEndpoint'] ?? null;
+        $this->requireIdTokenEncryptedResponse = $values['requireIdTokenEncryptedResponse'] ?? null;
         $this->scope = $values['scope'] ?? null;
         $this->sendBackChannelNonce = $values['sendBackChannelNonce'] ?? null;
         $this->setUserRootAttributes = $values['setUserRootAttributes'] ?? null;
@@ -372,6 +396,42 @@ class ConnectionOptionsCommonOidc extends JsonSerializableType
     }
 
     /**
+     * @return ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum>
+     */
+    public function getIdTokenEncryptedResponseAlg(): ?string
+    {
+        return $this->idTokenEncryptedResponseAlg;
+    }
+
+    /**
+     * @param ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum> $value
+     */
+    public function setIdTokenEncryptedResponseAlg(?string $value = null): self
+    {
+        $this->idTokenEncryptedResponseAlg = $value;
+        $this->_setField('idTokenEncryptedResponseAlg');
+        return $this;
+    }
+
+    /**
+     * @return ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>>
+     */
+    public function getIdTokenEncryptedResponseEncs(): ?array
+    {
+        return $this->idTokenEncryptedResponseEncs;
+    }
+
+    /**
+     * @param ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>> $value
+     */
+    public function setIdTokenEncryptedResponseEncs(?array $value = null): self
+    {
+        $this->idTokenEncryptedResponseEncs = $value;
+        $this->_setField('idTokenEncryptedResponseEncs');
+        return $this;
+    }
+
+    /**
      * @return ?bool
      */
     public function getIdTokenSessionExpirySupported(): ?bool
@@ -476,6 +536,24 @@ class ConnectionOptionsCommonOidc extends JsonSerializableType
     {
         $this->pushedAuthorizationRequestEndpoint = $value;
         $this->_setField('pushedAuthorizationRequestEndpoint');
+        return $this;
+    }
+
+    /**
+     * @return ?bool
+     */
+    public function getRequireIdTokenEncryptedResponse(): ?bool
+    {
+        return $this->requireIdTokenEncryptedResponse;
+    }
+
+    /**
+     * @param ?bool $value
+     */
+    public function setRequireIdTokenEncryptedResponse(?bool $value = null): self
+    {
+        $this->requireIdTokenEncryptedResponse = $value;
+        $this->_setField('requireIdTokenEncryptedResponse');
         return $this;
     }
 

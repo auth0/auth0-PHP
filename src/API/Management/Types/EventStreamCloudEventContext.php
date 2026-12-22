@@ -45,12 +45,19 @@ class EventStreamCloudEventContext extends JsonSerializableType
     private ?EventStreamCloudEventContextTransaction $transaction;
 
     /**
+     * @var ?EventStreamCloudEventContextOrigin $origin
+     */
+    #[JsonProperty('origin')]
+    private ?EventStreamCloudEventContextOrigin $origin;
+
+    /**
      * @param array{
      *   tenant: EventStreamCloudEventContextTenant,
      *   client?: ?EventStreamCloudEventContextClient,
      *   connection?: ?EventStreamCloudEventContextConnection,
      *   request?: ?EventStreamCloudEventContextRequest,
      *   transaction?: ?EventStreamCloudEventContextTransaction,
+     *   origin?: ?EventStreamCloudEventContextOrigin,
      * } $values
      */
     public function __construct(
@@ -61,6 +68,7 @@ class EventStreamCloudEventContext extends JsonSerializableType
         $this->request = $values['request'] ?? null;
         $this->tenant = $values['tenant'];
         $this->transaction = $values['transaction'] ?? null;
+        $this->origin = $values['origin'] ?? null;
     }
 
     /**
@@ -150,6 +158,24 @@ class EventStreamCloudEventContext extends JsonSerializableType
     {
         $this->transaction = $value;
         $this->_setField('transaction');
+        return $this;
+    }
+
+    /**
+     * @return ?EventStreamCloudEventContextOrigin
+     */
+    public function getOrigin(): ?EventStreamCloudEventContextOrigin
+    {
+        return $this->origin;
+    }
+
+    /**
+     * @param ?EventStreamCloudEventContextOrigin $value
+     */
+    public function setOrigin(?EventStreamCloudEventContextOrigin $value = null): self
+    {
+        $this->origin = $value;
+        $this->_setField('origin');
         return $this;
     }
 
