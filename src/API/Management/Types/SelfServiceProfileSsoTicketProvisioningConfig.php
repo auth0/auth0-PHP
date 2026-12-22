@@ -24,7 +24,7 @@ class SelfServiceProfileSsoTicketProvisioningConfig extends JsonSerializableType
     private ?SelfServiceProfileSsoTicketGoogleWorkspaceConfig $googleWorkspace;
 
     /**
-     * @var ?int $tokenLifetime Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.
+     * @var ?int $tokenLifetime Lifetime of the tokens in seconds. Must be greater than or equal to 900. If not provided, the tokens don't expire.
      */
     #[JsonProperty('token_lifetime')]
     private ?int $tokenLifetime;

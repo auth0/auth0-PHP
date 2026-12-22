@@ -44,12 +44,15 @@ class ConnectionOptionsOkta extends JsonSerializableType
      *   dpopSigningAlg?: ?value-of<ConnectionDpopSigningAlgEnum>,
      *   enablePushedAuthorizationRequests?: ?bool,
      *   iconUrl?: ?string,
+     *   idTokenEncryptedResponseAlg?: ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum>,
+     *   idTokenEncryptedResponseEncs?: ?array<value-of<ConnectionIdTokenEncryptedResponseEncEnum>>,
      *   idTokenSessionExpirySupported?: ?bool,
      *   idTokenSignedResponseAlgs?: ?array<value-of<ConnectionIdTokenSignedResponseAlgEnum>>,
      *   issuer?: ?string,
      *   jwksUri?: ?string,
      *   oidcMetadata?: ?ConnectionOptionsOidcMetadata,
      *   pushedAuthorizationRequestEndpoint?: ?string,
+     *   requireIdTokenEncryptedResponse?: ?bool,
      *   scope?: ?string,
      *   sendBackChannelNonce?: ?bool,
      *   setUserRootAttributes?: ?value-of<ConnectionSetUserRootAttributesEnum>,
@@ -81,12 +84,15 @@ class ConnectionOptionsOkta extends JsonSerializableType
         $this->dpopSigningAlg = $values['dpopSigningAlg'] ?? null;
         $this->enablePushedAuthorizationRequests = $values['enablePushedAuthorizationRequests'] ?? null;
         $this->iconUrl = $values['iconUrl'] ?? null;
+        $this->idTokenEncryptedResponseAlg = $values['idTokenEncryptedResponseAlg'] ?? null;
+        $this->idTokenEncryptedResponseEncs = $values['idTokenEncryptedResponseEncs'] ?? null;
         $this->idTokenSessionExpirySupported = $values['idTokenSessionExpirySupported'] ?? null;
         $this->idTokenSignedResponseAlgs = $values['idTokenSignedResponseAlgs'] ?? null;
         $this->issuer = $values['issuer'] ?? null;
         $this->jwksUri = $values['jwksUri'] ?? null;
         $this->oidcMetadata = $values['oidcMetadata'] ?? null;
         $this->pushedAuthorizationRequestEndpoint = $values['pushedAuthorizationRequestEndpoint'] ?? null;
+        $this->requireIdTokenEncryptedResponse = $values['requireIdTokenEncryptedResponse'] ?? null;
         $this->scope = $values['scope'] ?? null;
         $this->sendBackChannelNonce = $values['sendBackChannelNonce'] ?? null;
         $this->setUserRootAttributes = $values['setUserRootAttributes'] ?? null;

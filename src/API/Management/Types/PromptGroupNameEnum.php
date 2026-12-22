@@ -25,6 +25,7 @@ enum PromptGroupNameEnum: string
     case MfaVoice = "mfa-voice";
     case MfaPhone = "mfa-phone";
     case MfaWebauthn = "mfa-webauthn";
+    case MfaPasskey = "mfa-passkey";
     case MfaSms = "mfa-sms";
     case MfaEmail = "mfa-email";
     case MfaRecoveryCode = "mfa-recovery-code";

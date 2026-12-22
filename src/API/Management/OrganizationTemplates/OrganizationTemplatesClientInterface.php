@@ -90,6 +90,28 @@ interface OrganizationTemplatesClientInterface
     public function get(string $id, ?array $options = null): ?OrganizationTemplate;
 
     /**
+     * Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+     *
+     * Example:
+     * ```php
+     * $client->organizationTemplates->delete(
+     *     'id',
+     * );
+     * ```
+     *
+     * @param string $id Organization Template identifier.
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     */
+    public function delete(string $id, ?array $options = null): void;
+
+    /**
      * Update the details of a specific Organization Template.
      *
      * Example:

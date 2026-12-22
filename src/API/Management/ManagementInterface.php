@@ -53,7 +53,6 @@ use Auth0\SDK\API\Management\Experimentation\ExperimentationClientInterface;
 use Auth0\SDK\API\Management\Keys\KeysClientInterface;
 use Auth0\SDK\API\Management\RiskAssessments\RiskAssessmentsClientInterface;
 use Auth0\SDK\API\Management\Tenants\TenantsClientInterface;
-use Auth0\SDK\API\Management\VerifiableCredentials\VerifiableCredentialsClientInterface;
 
 interface ManagementInterface
 {
@@ -311,9 +310,4 @@ interface ManagementInterface
      * @return TenantsClientInterface
      */
     public function getTenants(): TenantsClientInterface;
-
-    /**
-     * @return VerifiableCredentialsClientInterface
-     */
-    public function getVerifiableCredentials(): VerifiableCredentialsClientInterface;
 }
