@@ -10478,6 +10478,62 @@ $client->organizationTemplates->get(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;organizationTemplates-&gt;delete($id)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->organizationTemplates->delete(
+    'id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;organizationTemplates-&gt;update($id, $request) -> ?OrganizationTemplate</code></summary>
 <dl>
 <dd>
@@ -23466,7 +23522,7 @@ $client->connections->scimConfiguration->tokens->create(
 <dl>
 <dd>
 
-**$tokenLifetime:** `?int` — Lifetime of the token in seconds. Must be greater than 900
+**$tokenLifetime:** `?int` — Lifetime of the token in seconds. Must be greater than or equal to 900.
     
 </dd>
 </dl>
@@ -38771,397 +38827,6 @@ $client->users->effectiveRoles->sources->groups->list(
 <dd>
 
 **$take:** `?int` — Number of results per page. Defaults to 50.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## VerifiableCredentials Verification Templates
-<details><summary><code>$client-&gt;verifiableCredentials-&gt;verification-&gt;templates-&gt;list($request) -> ?ListVerifiableCredentialTemplatesPaginatedResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List verifiable credential templates.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->verifiableCredentials->verification->templates->list(
-    new ListVerifiableCredentialTemplatesRequestParameters([
-        'from' => 'from',
-        'take' => 1,
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$from:** `?string` — Optional Id from which to start selection.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$take:** `?int` — Number of results per page. Defaults to 50.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;verifiableCredentials-&gt;verification-&gt;templates-&gt;create($request) -> ?CreateVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->verifiableCredentials->verification->templates->create(
-    new CreateVerifiableCredentialTemplateRequestContent([
-        'name' => 'name',
-        'type' => 'type',
-        'dialect' => 'dialect',
-        'presentation' => new MdlPresentationRequest([
-            'orgIso1801351MDl' => new MdlPresentationRequestProperties([
-                'orgIso1801351' => new MdlPresentationProperties([]),
-            ]),
-        ]),
-        'wellKnownTrustedIssuers' => 'well_known_trusted_issuers',
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$name:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$type:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$dialect:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$presentation:** `MdlPresentationRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$customCertificateAuthority:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$wellKnownTrustedIssuers:** `string` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;verifiableCredentials-&gt;verification-&gt;templates-&gt;get($id) -> ?GetVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->verifiableCredentials->verification->templates->get(
-    'id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;verifiableCredentials-&gt;verification-&gt;templates-&gt;delete($id)</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->verifiableCredentials->verification->templates->delete(
-    'id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;verifiableCredentials-&gt;verification-&gt;templates-&gt;update($id, $request) -> ?UpdateVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->verifiableCredentials->verification->templates->update(
-    'id',
-    new UpdateVerifiableCredentialTemplateRequestContent([]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$name:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$type:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$dialect:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$presentation:** `?MdlPresentationRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$wellKnownTrustedIssuers:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$version:** `?float` 
     
 </dd>
 </dl>

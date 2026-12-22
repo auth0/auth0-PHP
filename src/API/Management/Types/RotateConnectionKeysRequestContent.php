@@ -20,9 +20,16 @@ class RotateConnectionKeysRequestContent extends JsonSerializableType
     private ?string $signingAlg;
 
     /**
+     * @var ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum> $encryptionAlg Selected key-management algorithm for the encryption key. Only applicable when key_use is "encryption".
+     */
+    #[JsonProperty('encryption_alg')]
+    private ?string $encryptionAlg;
+
+    /**
      * @param array{
      *   keyUse?: ?value-of<ConnectionKeyUseEnum>,
      *   signingAlg?: ?value-of<RotateConnectionKeysSigningAlgEnum>,
+     *   encryptionAlg?: ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum>,
      * } $values
      */
     public function __construct(
@@ -30,6 +37,7 @@ class RotateConnectionKeysRequestContent extends JsonSerializableType
     ) {
         $this->keyUse = $values['keyUse'] ?? null;
         $this->signingAlg = $values['signingAlg'] ?? null;
+        $this->encryptionAlg = $values['encryptionAlg'] ?? null;
     }
 
     /**
@@ -65,6 +73,24 @@ class RotateConnectionKeysRequestContent extends JsonSerializableType
     {
         $this->signingAlg = $value;
         $this->_setField('signingAlg');
+        return $this;
+    }
+
+    /**
+     * @return ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum>
+     */
+    public function getEncryptionAlg(): ?string
+    {
+        return $this->encryptionAlg;
+    }
+
+    /**
+     * @param ?value-of<ConnectionIdTokenEncryptedResponseAlgEnum> $value
+     */
+    public function setEncryptionAlg(?string $value = null): self
+    {
+        $this->encryptionAlg = $value;
+        $this->_setField('encryptionAlg');
         return $this;
     }
 

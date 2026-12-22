@@ -118,7 +118,7 @@
   "originGitCommit": "9ee3653a2d06e4c0f1c21c8ce6a98377a9b18e87",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "9.8.0",
+  "requestedVersion": "9.9.0",
   "ciProvider": "github",
-  "sdkVersion": "9.8.0"
+  "sdkVersion": "9.9.0"
 }

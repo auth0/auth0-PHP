@@ -53,7 +53,6 @@ use Auth0\SDK\API\Management\Experimentation\ExperimentationClient;
 use Auth0\SDK\API\Management\Keys\KeysClient;
 use Auth0\SDK\API\Management\RiskAssessments\RiskAssessmentsClient;
 use Auth0\SDK\API\Management\Tenants\TenantsClient;
-use Auth0\SDK\API\Management\VerifiableCredentials\VerifiableCredentialsClient;
 use Psr\Http\Client\ClientInterface;
 use Auth0\SDK\API\Management\Core\Client\RawClient;
 use Auth0\SDK\API\Management\Actions\ActionsClientInterface;
@@ -107,7 +106,6 @@ use Auth0\SDK\API\Management\Experimentation\ExperimentationClientInterface;
 use Auth0\SDK\API\Management\Keys\KeysClientInterface;
 use Auth0\SDK\API\Management\RiskAssessments\RiskAssessmentsClientInterface;
 use Auth0\SDK\API\Management\Tenants\TenantsClientInterface;
-use Auth0\SDK\API\Management\VerifiableCredentials\VerifiableCredentialsClientInterface;
 
 class Management implements ManagementInterface
 {
@@ -367,11 +365,6 @@ class Management implements ManagementInterface
     public TenantsClient $tenants;
 
     /**
-     * @var VerifiableCredentialsClient $verifiableCredentials
-     */
-    public VerifiableCredentialsClient $verifiableCredentials;
-
-    /**
      * @var array{
      *   baseUrl?: string,
      *   client?: ClientInterface,
@@ -480,7 +473,6 @@ class Management implements ManagementInterface
         $this->keys = new KeysClient($this->client, $this->options);
         $this->riskAssessments = new RiskAssessmentsClient($this->client, $this->options);
         $this->tenants = new TenantsClient($this->client, $this->options);
-        $this->verifiableCredentials = new VerifiableCredentialsClient($this->client, $this->options);
     }
 
     /**
@@ -889,13 +881,5 @@ class Management implements ManagementInterface
     public function getTenants(): TenantsClientInterface
     {
         return $this->tenants;
-    }
-
-    /**
-     * @return VerifiableCredentialsClientInterface
-     */
-    public function getVerifiableCredentials(): VerifiableCredentialsClientInterface
-    {
-        return $this->verifiableCredentials;
     }
 }

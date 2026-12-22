@@ -15,7 +15,7 @@ class CreateScimTokenRequestContent extends JsonSerializableType
     private ?array $scopes;
 
     /**
-     * @var ?int $tokenLifetime Lifetime of the token in seconds. Must be greater than 900
+     * @var ?int $tokenLifetime Lifetime of the token in seconds. Must be greater than or equal to 900.
      */
     #[JsonProperty('token_lifetime')]
     private ?int $tokenLifetime;

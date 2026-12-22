@@ -26,5 +26,6 @@ enum LogStreamFilterGroupNameEnum: string
     case AgentGatewayAuthenticationFail = "agent_gateway.authentication.fail";
     case AgentGatewayOperationFail = "agent_gateway.operation.fail";
     case AgentGatewayOperationSuccess = "agent_gateway.operation.success";
+    case ExperimentNotification = "experiment.notification";
     case Other = "other";
 }

@@ -5,6 +5,9 @@ namespace Auth0\SDK\API\Management\Types;
 use Auth0\SDK\API\Management\Core\Json\JsonSerializableType;
 use Auth0\SDK\API\Management\Core\Json\JsonProperty;
 
+/**
+ * A reference to a connection containing only the connection ID.
+ */
 class EventStreamCloudEventOrgConnectionUpdatedPreviousObjectConnection extends JsonSerializableType
 {
     /**

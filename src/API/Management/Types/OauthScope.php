@@ -244,10 +244,6 @@ enum OauthScope: string
     case UpdateUsers = "update:users";
     case DeleteUsers = "delete:users";
     case UpdateUsersAppMetadata = "update:users_app_metadata";
-    case CreateVdcsTemplates = "create:vdcs_templates";
-    case ReadVdcsTemplates = "read:vdcs_templates";
-    case UpdateVdcsTemplates = "update:vdcs_templates";
-    case DeleteVdcsTemplates = "delete:vdcs_templates";
     case CreateClientProfiles = "create:client_profiles";
     case ReadClientProfiles = "read:client_profiles";
     case UpdateClientProfiles = "update:client_profiles";
@@ -263,6 +259,7 @@ enum OauthScope: string
     case CreateOrganizationTemplates = "create:organization_templates";
     case ReadOrganizationTemplates = "read:organization_templates";
     case UpdateOrganizationTemplates = "update:organization_templates";
+    case DeleteOrganizationTemplates = "delete:organization_templates";
     case CreatePortals = "create:portals";
     case ReadPortals = "read:portals";
     case UpdatePortals = "update:portals";
