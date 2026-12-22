@@ -13,23 +13,23 @@ uses()->group('event', 'event.http_response_received');
 it('handles RequestInterface properly', function(): void {
     $request1 = new class() implements RequestInterface {
         public bool $test = false;
-        public function getProtocolVersion() {}
-        public function withProtocolVersion($version) {}
-        public function getHeaders() {}
-        public function hasHeader($name) {}
-        public function getHeader($name) {}
-        public function getHeaderLine($name) {}
-        public function withHeader($name, $value) {}
-        public function withAddedHeader($name, $value) {}
-        public function withoutHeader($name) {}
-        public function getBody() {}
-        public function withBody(StreamInterface $body) {}
-        public function getRequestTarget() {}
-        public function withRequestTarget($requestTarget) {}
-        public function getMethod() {}
-        public function withMethod($method) {}
-        public function getUri() {}
-        public function withUri(UriInterface $uri, $preserveHost = false) {}
+        public function getProtocolVersion(): string {}
+        public function withProtocolVersion($version): static {}
+        public function getHeaders(): array {}
+        public function hasHeader($name): bool {}
+        public function getHeader($name): array {}
+        public function getHeaderLine($name): string {}
+        public function withHeader($name, $value): static {}
+        public function withAddedHeader($name, $value): static {}
+        public function withoutHeader($name): static {}
+        public function getBody(): StreamInterface {}
+        public function withBody(StreamInterface $body): static {}
+        public function getRequestTarget(): string {}
+        public function withRequestTarget($requestTarget): static {}
+        public function getMethod(): string {}
+        public function withMethod($method): static {}
+        public function getUri(): UriInterface {}
+        public function withUri(UriInterface $uri, $preserveHost = false): static {}
     };
 
     $request2 = clone $request1;
@@ -37,20 +37,20 @@ it('handles RequestInterface properly', function(): void {
 
     $response1 = new class() implements ResponseInterface {
         public bool $test = false;
-        public function getProtocolVersion() {}
-        public function withProtocolVersion($version) {}
-        public function getHeaders() {}
-        public function hasHeader($name) {}
-        public function getHeader($name) {}
-        public function getHeaderLine($name) {}
-        public function withHeader($name, $value) {}
-        public function withAddedHeader($name, $value) {}
-        public function withoutHeader($name) {}
-        public function getBody() {}
-        public function withBody(StreamInterface $body) {}
-        public function getStatusCode() {}
-        public function withStatus($code, $reasonPhrase = '') {}
-        public function getReasonPhrase() {}
+        public function getProtocolVersion(): string {}
+        public function withProtocolVersion($version): static {}
+        public function getHeaders(): array {}
+        public function hasHeader($name): bool {}
+        public function getHeader($name): array {}
+        public function getHeaderLine($name): string {}
+        public function withHeader($name, $value): static {}
+        public function withAddedHeader($name, $value): static {}
+        public function withoutHeader($name): static {}
+        public function getBody(): StreamInterface {}
+        public function withBody(StreamInterface $body): static {}
+        public function getStatusCode(): int {}
+        public function withStatus($code, $reasonPhrase = ''): static {}
+        public function getReasonPhrase(): string {}
     };
 
     $response2 = clone($response1);

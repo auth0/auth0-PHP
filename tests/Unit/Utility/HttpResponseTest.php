@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Auth0\SDK\Utility\HttpResponse;
 use Auth0\Tests\Utilities\HttpResponseGenerator;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\StreamInterface;
 
 uses()->group('utility', 'utility.http_response', 'networking');
 
@@ -38,16 +39,22 @@ test('getHeaders() returns the expected response', function(): void {
 });
 
 test('getContent() returns the expected response', function(): void {
+    $body = $this->createMock(StreamInterface::class);
+    $body->method('__toString')->willReturn('123');
+
     $response = $this->createMock(ResponseInterface::class);
-    $response->method('getBody')->willReturn(123);
+    $response->method('getBody')->willReturn($body);
 
     expect(HttpResponse::getContent($response))
         ->toEqual('123');
 });
 
 test('decodeContent() returns the expected response', function(): void {
+    $body = $this->createMock(StreamInterface::class);
+    $body->method('__toString')->willReturn(json_encode(['Hello World' => uniqid()]));
+
     $response = $this->createMock(ResponseInterface::class);
-    $response->method('getBody')->willReturn(json_encode(['Hello World' => uniqid()]));
+    $response->method('getBody')->willReturn($body);
 
     expect(HttpResponse::decodeContent($response))
         ->toBeArray()

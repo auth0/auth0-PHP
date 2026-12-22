@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Auth0\SDK\Utility;
 
 use JsonException;
-use Psr\Http\Message\{ResponseInterface, StreamInterface};
+use Psr\Http\Message\ResponseInterface;
 
 final class HttpResponse
 {
@@ -26,21 +26,11 @@ final class HttpResponse
      * Extract the content from an HTTP response (ResponseInterface).
      *
      * @param ResponseInterface $response a ResponseInterface instance to extract from
-     *
-     * @psalm-suppress RedundantConditionGivenDocblockType
      */
     public static function getContent(
         ResponseInterface $response,
     ): string {
-        $body = $response->getBody();
-
-        // True response bodies are of type StreamInterface and need transformed to strings.
-        if ($body instanceof StreamInterface) { // @phpstan-ignore-line
-            return $body->__toString();
-        }
-
-        // @phpstan-ignore-next-line
-        return (string) $body;
+        return (string) $response->getBody();
     }
 
     /**
